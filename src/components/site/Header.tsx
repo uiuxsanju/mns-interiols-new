@@ -7,6 +7,7 @@ import logoFull from "@/assets/mns-logo-full.webp";
 import { useEstimate } from "./estimate-context";
 import { cn } from "@/lib/utils";
 import { useScrollLock } from "@/lib/use-scroll-lock";
+import { SearchButton } from "@/components/site/SearchDialog";
 
 const nav = [
   { label: "Design Gallery", to: "/gallery" },
@@ -68,6 +69,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SearchButton />
           <a
             href={brand.phoneHref}
             className="hidden items-center gap-2 text-sm whitespace-nowrap text-foreground/75 transition-colors hover:text-primary lg:flex xl:hidden 2xl:flex"

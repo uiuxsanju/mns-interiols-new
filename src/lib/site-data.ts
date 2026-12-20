@@ -61,7 +61,7 @@ export const brand = {
   phone2: "+91 83093 15989",
   phone2Href: "tel:+918309315989",
   whatsapp: "https://wa.me/918074808099?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
-  email: "mnsinteriors399@gmail.com",
+  email: "mnsinteriorsvizag@gmail.com",
   address: "VUDA Colony, Madhurawada, Visakhapatnam 530048",
 };
 
