@@ -3,7 +3,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Gallery } from "@/components/sections/Gallery";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Categories } from "@/components/sections/Categories";
-import { images } from "@/lib/site-data";
+import buddhaLiving from "@/assets/portfolio/living-buddha-mural-tv-unit.webp";
 
 const title = "Interior Design Gallery — Real Vizag Projects | MNS Interiors";
 const description =
@@ -28,7 +28,8 @@ function GalleryPage() {
         eyebrow="Design Gallery"
         title="Inspiration from homes we've delivered"
         desc="Filter by room, open any photo full screen and save the direction you like for your consultation. A few 3D design concepts are mixed in, clearly tagged."
-        image={images.living}
+        image={buddhaLiving}
+        imagePosition="50% 55%"
       />
       <Gallery heading={false} />
       <Categories />

@@ -44,16 +44,7 @@ export function Gallery({
   const active = index === null ? null : items[index];
 
   return (
-    <section id="gallery" className="relative isolate overflow-hidden bg-[#E4DDD5] section-y">
-      {/* Light fluted wall-panel texture (client's image) with a soft cove-light wash. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div
-          className="absolute inset-0 bg-[length:720px_auto] bg-repeat sm:bg-[length:1100px_auto]"
-          style={{ backgroundImage: "url(/images/panel-light-bg.webp)" }}
-        />
-        <span className="absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(255,236,205,0.7)_0%,rgba(255,236,205,0)_70%)]" />
-        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,247,242,0.6)_0%,rgba(250,247,242,0.4)_35%,rgba(250,247,242,0.3)_100%)]" />
-      </div>
+    <section id="gallery" className="relative isolate overflow-hidden bg-white section-y">
       <div className="container-x">
         {heading && (
           <SectionHeading
@@ -72,7 +63,7 @@ export function Gallery({
                 setIndex(null);
               }}
               className={cn(
-                "shrink-0 rounded-full border px-5 py-2 text-sm transition-colors",
+                "font-label shrink-0 rounded-full border px-5 py-2 text-[0.62rem] font-medium tracking-[0.16em] uppercase transition-colors",
                 tab === t
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-muted-foreground hover:border-primary hover:text-primary",
@@ -98,32 +89,34 @@ export function Gallery({
             <button
               key={`${item.title}-${i}`}
               onClick={() => setIndex(i)}
-              className={cn(
-                "card-media group relative block w-full break-inside-avoid overflow-hidden rounded-2xl bg-card text-left shadow-card transition-shadow hover:shadow-lift",
-                limit && "flex flex-col",
-              )}
+              className={cn("group relative block w-full break-inside-avoid text-left", limit && "flex flex-col")}
             >
               {item.cat === "3D Design" && (
-                <span className="absolute top-3 left-3 z-10 rounded-full bg-ink/75 px-3 py-1 text-[0.7rem] tracking-[0.12em] text-background uppercase backdrop-blur-sm">
+                <span className="font-label absolute top-3 left-3 z-10 rounded-full bg-black/45 px-2.5 py-1 text-[0.52rem] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">
                   3D Concept
                 </span>
               )}
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                width={1200}
-                height={900}
-                className={cn("w-full", limit ? "aspect-square object-cover" : "h-auto")}
-              />
-              <div className="flex flex-col gap-1 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
-                <span className="line-clamp-2 text-[0.78rem] leading-snug font-medium text-ink sm:truncate sm:text-sm">
+              <span className="block overflow-hidden rounded-[22px] bg-[#EFE9E1] shadow-[0_22px_44px_-32px_rgba(44,37,33,0.6)] sm:rounded-[26px]">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  className={cn(
+                    "w-full transition-transform duration-700 group-hover:scale-[1.04]",
+                    limit ? "aspect-square object-cover" : "h-auto",
+                  )}
+                />
+              </span>
+              <span className="block px-1 pt-3 pb-1">
+                <span className="line-clamp-2 text-[0.8rem] leading-snug font-medium text-ink group-hover:text-primary sm:text-[0.86rem]">
                   {item.title}
                 </span>
-                <span className="shrink-0 text-[0.7rem] tracking-[0.14em] text-muted-foreground uppercase sm:text-[0.72rem] sm:tracking-[0.18em]">
-                  {item.cat}
+                <span className="font-label mt-1 block text-[0.56rem] font-medium tracking-[0.22em] text-ink/45 uppercase">
+                  {item.cat === "3D Design" ? "3D design" : `${item.cat} · completed`}
                 </span>
-              </div>
+              </span>
             </button>
           ))}
         </div>

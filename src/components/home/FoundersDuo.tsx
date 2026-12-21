@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/site/Reveal";
-import { DrawLine } from "./DrawLine";
 import venkataSunilPhoto from "@/assets/founders/venkata-sunil.webp";
 import manoharPhoto from "@/assets/founders/manohar.webp";
 
@@ -48,39 +47,25 @@ function Photo({ p, tilt }: { p: typeof sunil; tilt: string }) {
 /** "Design meets delivery" — both founders side by side, ROAR-style tilted portraits. */
 export function FoundersDuo() {
   return (
-    <section id="founders" className="relative overflow-hidden bg-blueprint py-16 sm:py-20 lg:py-24">
-      <DrawLine
-        className="pointer-events-none absolute inset-x-0 top-6 hidden h-[40%] text-primary/45 lg:block"
-        viewBox="0 0 1000 200"
-        d="M-10 150 C 120 40, 260 30, 330 90 S 450 190, 520 120 S 640 10, 760 60 S 920 170, 1010 70"
-      />
-      <DrawLine
-        className="pointer-events-none absolute inset-x-0 bottom-4 hidden h-[30%] text-primary/30 lg:block"
-        viewBox="0 0 1000 200"
-        d="M-10 60 C 150 160, 300 170, 420 110 S 620 20, 760 120 S 930 180, 1010 130"
-        delay={500}
-      />
+    <section id="founders" className="relative scroll-mt-16 overflow-hidden bg-white pt-14 pb-16 sm:pt-16 sm:pb-20 lg:pb-24">
       <div className="relative container-x">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)_minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-8">
-          <Reveal className="order-1 text-center lg:order-3">
-            <p className="font-label text-[0.62rem] font-semibold tracking-[0.3em] text-ink/50 uppercase">
+          <Reveal className="order-1 text-center lg:order-3 lg:self-start">
+            <p className="font-label text-[0.6rem] font-semibold tracking-[0.3em] text-ink/70 uppercase">
               The people behind MNS
             </p>
-            <h2 className="font-display mt-3 text-[2.2rem] leading-[1.05] text-ink sm:text-[2.7rem]">
+            <h2 className="mt-3 font-sans text-[2.1rem] leading-[1.05] font-light tracking-[-0.02em] text-primary sm:text-[2.5rem]">
               Design meets
               <br />
-              <span className="italic text-primary">delivery.</span>
+              delivery.
             </h2>
-            <p className="mx-auto mt-4 max-w-[17rem] text-[0.88rem] leading-relaxed text-ink/60">
-              Two founders, one team — from the first sketch to the final handover.
-            </p>
           </Reveal>
 
           <Reveal className="order-2 lg:order-2" delay={80}>
             <Photo p={sunil} tilt="-rotate-3" />
           </Reveal>
           <Reveal className="order-3 lg:order-1" delay={120}>
-            <Bio p={sunil} align="right" />
+            <Bio p={sunil} align="left" />
           </Reveal>
 
           <Reveal className="order-4 mt-6 lg:order-4 lg:mt-0" delay={160}>
@@ -92,9 +77,10 @@ export function FoundersDuo() {
         </div>
 
         <Reveal className="mx-auto mt-14 max-w-3xl text-center sm:mt-16">
-          <p className="font-quote text-[1.5rem] leading-snug text-ink/80 italic sm:text-[1.9rem]">
-            <span className="text-primary">“</span>Interiors made for how your family actually lives.
-            <span className="text-primary">”</span>
+          <p className="font-quote text-[1.45rem] leading-snug text-ink/80 sm:text-[1.75rem]">
+            <span className="align-top text-[2.2rem] leading-none text-primary/50">“</span> Interiors made for how your family actually lives —
+            designed in 3D, built by our own team, handed over ready to live in.{" "}
+            <span className="align-top text-[2.2rem] leading-none text-primary/50">”</span>
           </p>
           <p className="font-label mt-4 text-[0.6rem] font-semibold tracking-[0.3em] text-ink/45 uppercase">
             MNS Interiors · Make Nice Space

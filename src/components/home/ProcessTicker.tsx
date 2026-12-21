@@ -26,15 +26,15 @@ const steps: { label: string; Icon: LucideIcon }[] = [
 export function ProcessTicker() {
   const loop = [...steps, ...steps];
   return (
-    <div className="relative overflow-hidden border-y border-ink/10 bg-white/80">
+    <div className="relative overflow-hidden border-y border-ink/10 bg-white">
       <div className="flex w-max animate-marquee items-center hover:[animation-play-state:paused]">
         {loop.map((s, i) => (
           <span
             key={`${s.label}-${i}`}
             aria-hidden={i >= steps.length}
-            className="font-label flex shrink-0 items-center gap-2.5 py-4 pl-6 text-[0.64rem] font-medium tracking-[0.24em] whitespace-nowrap text-ink/55 uppercase sm:py-5 sm:pl-8 sm:text-[0.68rem]"
+            className="font-label flex shrink-0 items-center gap-2.5 py-4 pl-6 text-[0.6rem] font-medium tracking-[0.24em] whitespace-nowrap text-ink/50 uppercase sm:pl-8"
           >
-            <s.Icon className="h-4 w-4 text-primary/80" strokeWidth={1.5} aria-hidden />
+            <s.Icon className="h-4 w-4 text-ink/40" strokeWidth={1.3} aria-hidden />
             {s.label}
             <span aria-hidden className="pl-4 text-ink/20 sm:pl-6">
               /
@@ -45,6 +45,8 @@ export function ProcessTicker() {
       {/* soft fade at both edges */}
       <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent sm:w-24" />
       <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent sm:w-24" />
+      <span aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink/40 sm:left-6">←</span>
+      <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink/40 sm:right-6">→</span>
     </div>
   );
 }

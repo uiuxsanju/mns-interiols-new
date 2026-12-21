@@ -27,7 +27,7 @@ function DesignConceptsPage() {
         eyebrow="3D Design Concepts"
         title="See it before we build it"
         desc="Photoreal 3D concept renders from real MNS Interiors client presentations — not photos of finished work, but the exact visualisation each client approved before construction began."
-        image={renderImages[0]!.src}
+        image={renderImages[2]!.src}
       />
       <DesignConcepts />
       <CtaBanner />

@@ -1,163 +1,174 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { DrawLine } from "./DrawLine";
-import { renderImages } from "@/lib/render-images";
-import kitchenModular4 from "@/assets/portfolio/kitchen-modular-4.webp";
-import wardrobeChevron from "@/assets/portfolio/wardrobe-chevron-pattern.webp";
-import tvUnitWoodSlat from "@/assets/portfolio/tv-unit-wood-slat-divider-marble.webp";
-import hexagonBedroom from "@/assets/portfolio/wallpaper-hexagon-pattern-bedroom.webp";
-import bathroomVanity from "@/assets/portfolio/bathroom-circular-pattern-sink.webp";
-import bunkBed from "@/assets/portfolio/bunk-bed-kids-pink.webp";
-import spiralCeiling from "@/assets/portfolio/ceiling-spiral-cove-marble.webp";
-import poojaJali from "@/assets/portfolio/pooja-jali-cnc-unit.webp";
+// 3D designs — MNS's own 4K renders (concepts, not photos)
+import r3dLivingGold from "@/assets/premium/3d-living-gold-accents.webp";
+import r3dDiningTerracotta from "@/assets/premium/3d-dining-terracotta-ceiling.webp";
+import r3dBedroomGinkgo from "@/assets/premium/3d-bedroom-gold-ginkgo.webp";
+import r3dKitchenIsland from "@/assets/premium/3d-kitchen-mint-island.webp";
+import r3dLivingMarbleMural from "@/assets/premium/3d-living-marble-tv-mural.webp";
+import r3dBedroomBlush from "@/assets/premium/3d-bedroom-blush-scallop.webp";
+import r3dOfficeMarble from "@/assets/premium/3d-office-reception-marble.webp";
+import r3dOfficeWalnut from "@/assets/premium/3d-office-reception-walnut.webp";
+import officeLounge from "@/assets/renders/render-office-lounge-tv-wall.webp";
+// Completed work — real site photos
+import realTvUnit from "@/assets/premium/real-tv-unit-backlit-marble.webp";
+import realBedroomLed from "@/assets/premium/real-bedroom-led-floating-bed.webp";
+import realDoor from "@/assets/premium/real-carved-teak-main-door.webp";
+import realPooja from "@/assets/premium/real-pooja-backlit-circle.webp";
+import buddhaLiving from "@/assets/portfolio/living-buddha-mural-tv-unit.webp";
+import kitchenModular from "@/assets/portfolio/kitchen-modular-4.webp";
+import restaurant from "@/assets/portfolio/restaurant-meet-eat-dining.webp";
+import salon from "@/assets/portfolio/salon-colour-block-wall.webp";
 
-type Album = { title: string; desc: string; image: string; to: string };
+type Card = { title: string; desc: string; image: string; to: string };
+type Row = { label: string; note: string; cards: [Card, Card]; more: string[]; moreTo: string; moreTitle: string; moreDesc: string };
 
-// Real, photographed MNS projects — one album per room type.
-const interiors: Album[] = [
-  { title: "Kitchens", desc: "L, U and parallel modular layouts.", image: kitchenModular4, to: "/modular-kitchens" },
-  { title: "Wardrobes", desc: "Sliding, hinged and loft storage.", image: wardrobeChevron, to: "/wardrobes" },
-  { title: "Living Rooms", desc: "TV units, panelling and ceilings.", image: tvUnitWoodSlat, to: "/living-rooms" },
-  { title: "Bedrooms", desc: "Feature walls and kids' rooms.", image: hexagonBedroom, to: "/bedrooms" },
+const rows: Row[] = [
+  {
+    label: "3D Designs",
+    note: "Designed before it's built",
+    cards: [
+      {
+        title: "Gold & walnut living room",
+        desc: "3D design · marble TV wall, brass ring screens and a walnut cove ceiling.",
+        image: r3dLivingGold,
+        to: "/design-concepts",
+      },
+      {
+        title: "Dining under a wood-strip ceiling",
+        desc: "3D design · terracotta chairs, fluted wash counter and a round brass mirror.",
+        image: r3dDiningTerracotta,
+        to: "/design-concepts",
+      },
+    ],
+    more: [r3dBedroomGinkgo, r3dKitchenIsland, r3dLivingMarbleMural, r3dBedroomBlush],
+    moreTo: "/design-concepts",
+    moreTitle: "All 3D designs",
+    moreDesc: "Living, bedrooms, kitchens, dining & pooja rooms.",
+  },
+  {
+    label: "Interiors",
+    note: "Completed & handed over",
+    cards: [
+      {
+        title: "Backlit TV unit, Pendurthi",
+        desc: "Completed · walnut frame, marble inlay and lit display niches.",
+        image: realTvUnit,
+        to: "/living-rooms",
+      },
+      {
+        title: "Master bedroom, Pendurthi",
+        desc: "Completed · floating bed with LED glow and a full-height wardrobe.",
+        image: realBedroomLed,
+        to: "/bedrooms",
+      },
+    ],
+    more: [buddhaLiving, realDoor, realPooja, kitchenModular],
+    moreTo: "/gallery",
+    moreTitle: "Full gallery",
+    moreDesc: "Kitchens, wardrobes, pooja units, doors & ceilings.",
+  },
+  {
+    label: "Commercial",
+    note: "Offices, cafés & salons",
+    cards: [
+      {
+        title: "Corporate reception",
+        desc: "3D design · marble-backed front desk with lounge seating.",
+        image: r3dOfficeMarble,
+        to: "/home-office",
+      },
+      {
+        title: "Restaurant dining hall, Beach Road",
+        desc: "Completed · wood-panel walls and café seating.",
+        image: restaurant,
+        to: "/gallery",
+      },
+    ],
+    more: [r3dOfficeWalnut, salon, officeLounge, r3dOfficeMarble],
+    moreTo: "/gallery",
+    moreTitle: "More commercial work",
+    moreDesc: "Reception, lounges, salons and dining.",
+  },
 ];
-const interiorsMore = [bathroomVanity, bunkBed, spiralCeiling, poojaJali];
-
-// Concept renders from client presentations — always labelled as 3D.
-const concepts = [0, 43, 49].map((i) => renderImages[i]!).filter(Boolean);
-const conceptsMore = [14, 39, 55, 56].map((i) => renderImages[i]!).filter(Boolean);
-
-function RowLabel({ title, note }: { title: string; note: string }) {
-  return (
-    <div className="font-label flex items-center gap-3 text-[0.64rem] font-semibold tracking-[0.26em] uppercase">
-      <span aria-hidden className="h-px w-8 bg-primary" />
-      <span className="text-ink">{title}</span>
-      <span className="font-medium tracking-[0.2em] text-ink/40">· {note}</span>
-    </div>
-  );
-}
 
 function Chip({ text }: { text: string }) {
   return (
-    <span className="font-label absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/35 px-3 py-1.5 text-[0.58rem] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md transition-colors group-hover:bg-primary">
+    <span className="absolute top-4 right-5 z-10 inline-flex items-center gap-1 text-[0.72rem] font-medium text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
       {text}
-      <ArrowUpRight className="h-3 w-3" />
+      <ArrowUpRight className="h-3.5 w-3.5 text-[#F2B79F]" />
     </span>
   );
 }
 
-function AlbumCard({ a, wide }: { a: Album; wide?: boolean }) {
+function AlbumCard({ c }: { c: Card }) {
   return (
-    <Link to={a.to} className="group block w-[72vw] shrink-0 snap-start sm:w-auto">
-      <div className={`relative overflow-hidden rounded-[26px] bg-[#EFE9E1] ${wide ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
+    <Link to={c.to} className="group block w-[76vw] shrink-0 snap-start sm:w-auto">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] bg-[#EFE9E1] shadow-[0_24px_50px_-34px_rgba(44,37,33,0.55)]">
         <img
-          src={a.image}
-          alt={a.title}
+          src={c.image}
+          alt={c.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+          className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
         />
-        <span aria-hidden className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" />
-        <Chip text="View album" />
+        <span aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
+        <Chip text="View Album" />
       </div>
-      <h3 className="font-label mt-4 text-[0.95rem] font-medium text-ink transition-colors group-hover:text-primary">
-        {a.title}
-      </h3>
-      <p className="mt-1 line-clamp-1 text-[0.82rem] text-ink/55">{a.desc}</p>
+      <h3 className="mt-5 font-sans text-[0.92rem] font-medium text-ink transition-colors group-hover:text-primary">{c.title}</h3>
+      <p className="mt-1 line-clamp-2 text-[0.74rem] leading-relaxed text-ink/55">{c.desc}</p>
     </Link>
   );
 }
 
-function MosaicCard({ images, label, to, wide }: { images: string[]; label: string; to: string; wide?: boolean }) {
+function MosaicCard({ r }: { r: Row }) {
   return (
-    <Link to={to} className="group block w-[72vw] shrink-0 snap-start sm:w-auto">
-      <div
-        className={`relative grid grid-cols-2 gap-1.5 overflow-hidden rounded-[26px] bg-[#EFE5D8] p-1.5 ${wide ? "aspect-[4/3]" : "aspect-[4/5]"}`}
-      >
-        {images.map((src, i) => (
+    <Link to={r.moreTo} className="group block w-[76vw] shrink-0 snap-start sm:w-auto">
+      <div className="relative grid aspect-[4/5] grid-cols-2 grid-rows-2 gap-2 overflow-hidden rounded-[30px] bg-[#EFE5D8] p-2 shadow-[0_24px_50px_-34px_rgba(44,37,33,0.5)]">
+        {r.more.map((src, i) => (
           <img
             key={i}
             src={src}
             alt=""
             loading="lazy"
-            className="h-full min-h-0 w-full rounded-[18px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className="h-full min-h-0 w-full rounded-[20px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         ))}
-        <Chip text="View more" />
+        <Chip text="View More" />
       </div>
-      <h3 className="font-label mt-4 text-[0.95rem] font-medium text-ink transition-colors group-hover:text-primary">
-        {label}
-      </h3>
-      <p className="mt-1 text-[0.82rem] text-ink/55">Bathrooms, kids' rooms, ceilings & more</p>
+      <h3 className="mt-5 font-sans text-[0.92rem] font-medium text-ink transition-colors group-hover:text-primary">{r.moreTitle}</h3>
+      <p className="mt-1 text-[0.74rem] leading-relaxed text-ink/55">{r.moreDesc}</p>
     </Link>
   );
 }
 
-/** ROAR-style "albums" — rounded photo cards grouped by room, real work first. */
+/** ROAR-style work rows — two big albums and a "view more" mosaic per category. */
 export function WorkAlbums() {
   return (
-    <section id="work" className="relative overflow-hidden bg-[#FAF8F5] py-16 sm:py-20 lg:py-24">
+    <section id="work" className="relative scroll-mt-16 overflow-hidden bg-white pb-16 sm:pb-24">
+      {/* thin lines that draw themselves across the albums */}
       <DrawLine
-        className="pointer-events-none absolute top-24 left-0 hidden h-[78%] w-full text-primary/35 lg:block"
-        viewBox="0 0 1000 600"
-        d="M1010 40 C 820 10, 760 150, 600 150 S 330 60, 220 210 S 60 420, 180 470 S 560 420, 640 560 S 900 620, 1010 520"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full text-primary/55 lg:block"
+        viewBox="0 0 1000 1000"
+        d="M-10 120 L 40 140 M 470 330 L 560 160 M 640 360 L 760 420 M 760 420 L 1010 470 M 300 520 L 380 620 M 470 690 L 600 610 M 720 700 L 1010 760 M -10 830 L 60 790 M 560 980 L 620 900"
+        duration={2600}
       />
       <div className="relative container-x">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
-            <p className="font-label text-[0.66rem] font-semibold tracking-[0.3em] text-primary uppercase">Our work</p>
-            <h2 className="font-display mt-3 text-[2.1rem] leading-[1.08] text-ink sm:text-[2.8rem] lg:text-[3.2rem]">
-              Homes we've designed <span className="italic text-primary">&amp;</span> delivered
-            </h2>
+        {rows.map((r, idx) => (
+          <div key={r.label} className={idx === 0 ? "pt-2" : "pt-14 sm:pt-16"}>
+            <Reveal className="font-label flex items-center gap-3 text-[0.6rem] font-medium tracking-[0.3em] uppercase">
+              <span aria-hidden className="h-px w-8 bg-primary" />
+              <span className="text-ink/80">{r.label}</span>
+              <span className="hidden tracking-[0.2em] text-ink/35 sm:inline">· {r.note}</span>
+            </Reveal>
+            <div className="scrollbar-none -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:gap-x-12 xl:gap-x-24">
+              <AlbumCard c={r.cards[0]} />
+              <AlbumCard c={r.cards[1]} />
+              <MosaicCard r={r} />
+            </div>
           </div>
-          <Link
-            to="/gallery"
-            className="font-label group inline-flex items-center gap-2 border-b border-ink/80 pb-1 text-[0.68rem] font-semibold tracking-[0.22em] text-ink uppercase hover:border-primary hover:text-primary"
-          >
-            Full gallery
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </Reveal>
-
-        <div className="mt-12 sm:mt-14">
-          <RowLabel title="Interiors" note="Real projects" />
-          <div className="scrollbar-none -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-            {interiors.map((a) => (
-              <AlbumCard key={a.title} a={a} />
-            ))}
-            <MosaicCard images={interiorsMore} label="More rooms" to="/gallery" />
-          </div>
-        </div>
-
-        <div className="mt-14 sm:mt-16">
-          <RowLabel title="3D Designs" note="Concept renders" />
-          <div className="scrollbar-none -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-            {concepts.map((r) => (
-              <AlbumCard
-                key={r.title}
-                wide
-                a={{ title: r.title, desc: `${r.room} · 3D concept`, image: r.src, to: "/design-concepts" }}
-              />
-            ))}
-            <Link to="/design-concepts" className="group block w-[72vw] shrink-0 snap-start sm:w-auto">
-              <div className="relative grid aspect-[4/3] grid-cols-2 gap-1.5 overflow-hidden rounded-[26px] bg-[#EFE5D8] p-1.5">
-                {conceptsMore.map((r) => (
-                  <img
-                    key={r.title}
-                    src={r.src}
-                    alt=""
-                    loading="lazy"
-                    className="h-full min-h-0 w-full rounded-[18px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                ))}
-                <Chip text="View more" />
-              </div>
-              <h3 className="font-label mt-4 text-[0.95rem] font-medium text-ink transition-colors group-hover:text-primary">
-                All 3D concepts
-              </h3>
-              <p className="mt-1 text-[0.82rem] text-ink/55">Living, bedrooms, kitchens, dining &amp; more</p>
-            </Link>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

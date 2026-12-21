@@ -46,7 +46,7 @@ export function DesignConcepts() {
               setIndex(null);
             }}
             className={cn(
-              "shrink-0 rounded-full border px-5 py-2 text-sm transition-colors",
+              "font-label shrink-0 rounded-full border px-5 py-2 text-[0.62rem] font-medium tracking-[0.16em] uppercase transition-colors",
               tab === t
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:border-primary hover:text-primary",
@@ -57,32 +57,37 @@ export function DesignConcepts() {
         ))}
       </div>
 
-      <div className="mt-6 columns-2 gap-3 sm:mt-8 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5">
+      <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:mt-8 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-3">
         {items.map((item, i) => (
           <button
             key={`${item.title}-${i}`}
             onClick={() => setIndex(i)}
-            className="card-media group relative block w-full break-inside-avoid overflow-hidden rounded-2xl bg-card text-left shadow-card transition-shadow hover:shadow-lift"
+            className="group relative block w-full break-inside-avoid text-left"
           >
-            <span className="absolute top-3 left-3 z-10 rounded-full bg-ink/75 px-3 py-1 text-[0.7rem] tracking-[0.12em] text-background uppercase backdrop-blur-sm">
+            <span className="font-label absolute top-3 left-3 z-10 rounded-full bg-black/45 px-2.5 py-1 text-[0.52rem] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">
               3D Concept
             </span>
-            <img
-              src={item.src}
-              alt={item.title}
-              loading="lazy"
-              width={1200}
-              height={900}
-              className={cn("w-full object-cover", i % 3 === 1 ? "aspect-square" : "aspect-4/3")}
-            />
-            <div className="flex flex-col gap-1 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
-              <span className="line-clamp-2 text-[0.78rem] leading-snug font-medium text-ink sm:truncate sm:text-sm">
+            <span className="block overflow-hidden rounded-[22px] bg-[#EFE9E1] shadow-[0_22px_44px_-32px_rgba(44,37,33,0.6)] sm:rounded-[26px]">
+              <img
+                src={item.src}
+                alt={item.title}
+                loading="lazy"
+                width={1200}
+                height={900}
+                className={cn(
+                  "w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]",
+                  "aspect-4/3",
+                )}
+              />
+            </span>
+            <span className="block px-1 pt-3 pb-1">
+              <span className="line-clamp-2 text-[0.8rem] leading-snug font-medium text-ink group-hover:text-primary sm:text-[0.86rem]">
                 {item.title}
               </span>
-              <span className="shrink-0 text-[0.7rem] tracking-[0.14em] text-muted-foreground uppercase sm:text-[0.72rem] sm:tracking-[0.18em]">
-                {item.room}
+              <span className="font-label mt-1 block text-[0.56rem] font-medium tracking-[0.22em] text-ink/45 uppercase">
+                3D design · {item.room}
               </span>
-            </div>
+            </span>
           </button>
         ))}
       </div>

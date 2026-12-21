@@ -8,7 +8,10 @@ import { Founders } from "@/components/sections/Founders";
 import { Services } from "@/components/sections/Services";
 import { Clients } from "@/components/sections/Clients";
 import { Memberships } from "@/components/sections/Memberships";
+import { StudioFilms } from "@/components/sections/StudioFilms";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { images } from "@/lib/site-data";
+import kitchenCove from "@/assets/portfolio/kitchen-cove-lighting.webp";
 
 const title = "About MNS Interiors — Interior Designers in Visakhapatnam";
 const description =
@@ -40,7 +43,7 @@ function AboutPage() {
         eyebrow="About Us"
         title="A design studio with its own factory"
         desc="We kept manufacturing in-house so quality, price and timelines stay in one pair of hands — ours."
-        image={images.foyer}
+        image={kitchenCove}
       />
 
       <section className="container-x section-y">
@@ -90,6 +93,8 @@ function AboutPage() {
       <WhyUs />
       <Services />
       <Clients />
+      <StudioFilms />
+      <Testimonials />
       <Memberships />
       <CtaBanner />
     </>

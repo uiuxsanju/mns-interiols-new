@@ -3,9 +3,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { IntroLoader, useFirstVisit } from "@/components/home/IntroLoader";
 import { WorkAlbums } from "@/components/home/WorkAlbums";
 import { FoundersDuo } from "@/components/home/FoundersDuo";
-import { PhilosophyBand } from "@/components/home/PhilosophyBand";
-import { StudioFilms } from "@/components/sections/StudioFilms";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { PhilosophyLine } from "@/components/home/PhilosophyLine";
 
 const title = "MNS Interiors — Interior Designers in Visakhapatnam (Vizag)";
 const description =
@@ -24,20 +22,17 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  // Short, ROAR-style home: hero → work albums → founders → films → reviews
-  // → philosophy. The longer reference sections (services, process, clients,
-  // memberships, FAQ, founder spotlight) live on About, Contact and the
-  // category pages so this page stays quick to scan.
+  // Same short structure as the reference site: hero (with the 3D room) →
+  // the two founders → work albums → one-line philosophy. Films, reviews,
+  // services, FAQ and the rest live on About, Work, Contact and room pages.
   const firstVisit = useFirstVisit();
   return (
     <>
       <IntroLoader active={firstVisit} />
       <HomeHero introDelay={firstVisit ? 2300 : 350} />
-      <WorkAlbums />
       <FoundersDuo />
-      <StudioFilms />
-      <Testimonials />
-      <PhilosophyBand />
+      <WorkAlbums />
+      <PhilosophyLine />
     </>
   );
 }

@@ -23,6 +23,13 @@ import wardrobeWoodWide from "@/assets/portfolio/wardrobe-wood-sliding-wide.webp
 import tvWallFluted from "@/assets/portfolio/tv-wall-fluted-panel.webp";
 import restaurantDining from "@/assets/portfolio/restaurant-meet-eat-dining.webp";
 import salonWall from "@/assets/portfolio/salon-colour-block-wall.webp";
+import realTvUnitBacklit from "@/assets/premium/real-tv-unit-backlit-marble.webp";
+import realBedroomLed from "@/assets/premium/real-bedroom-led-floating-bed.webp";
+import realCarvedDoor from "@/assets/premium/real-carved-teak-main-door.webp";
+import realPoojaCircle from "@/assets/premium/real-pooja-backlit-circle.webp";
+import realDisplayUnit from "@/assets/premium/real-display-unit-backlit-wood.webp";
+import realLivingMarbleView from "@/assets/premium/real-living-marble-wall-view.webp";
+import realKitchenGrey from "@/assets/premium/real-kitchen-grey-gloss.webp";
 import { renderImages } from "@/lib/render-images";
 
 // A curated subset of the photoreal 3D design-concept renders, shown in the
@@ -131,6 +138,8 @@ export const processSteps = [
 ];
 
 export const galleryItems = [
+  { image: realTvUnitBacklit, cat: "Living Room", title: "Backlit TV unit with marble inlay, Pendurthi" },
+  { image: realBedroomLed, cat: "Bedroom", title: "Master bedroom with LED floating bed, Pendurthi" },
   { image: kitchen, cat: "Kitchen", title: "L-shaped kitchen with cove lighting" },
   { image: bedroom, cat: "Bedroom", title: "Bedroom with panelled headboard wall" },
   { image: bathroom, cat: "Bathroom", title: "Vanity with backlit mirror" },
@@ -144,8 +153,11 @@ export const galleryItems = [
   { image: restaurantDining, cat: "Commercial", title: "Restaurant dining hall with wood-panel walls" },
   { image: salonWall, cat: "Commercial", title: "Salon wash station with colour-block wall" },
   { image: heroPortfolio, cat: "Living Room", title: "Living room with wall-to-wall TV unit" },
-  { image: office, cat: "Office", title: "Glass-partition office cabin" },
-  { image: tvunit, cat: "Living Room", title: "TV unit with sliding glass panel" },
+  { image: realCarvedDoor, cat: "Living Room", title: "Hand-carved teak main door" },
+  { image: realPoojaCircle, cat: "Living Room", title: "Backlit circular pooja niche" },
+  { image: realDisplayUnit, cat: "Living Room", title: "Backlit wood display unit" },
+  { image: realLivingMarbleView, cat: "Living Room", title: "Marble feature wall with a hill view" },
+  { image: realKitchenGrey, cat: "Kitchen", title: "Grey gloss kitchen with island counter" },
   { image: crockery, cat: "Kitchen", title: "Glass-front display & bar unit" },
   { image: spacesaving, cat: "Bedroom", title: "Wardrobe with marble finish & window seat" },
   { image: pooja, cat: "Living Room", title: "CNC jali pooja unit" },
@@ -154,7 +166,7 @@ export const galleryItems = [
   ...curatedRenderItems,
 ];
 
-export const galleryTabs = ["All", "Kitchen", "Living Room", "Bedroom", "Wardrobe", "Bathroom", "Office", "Commercial", "3D Design"];
+export const galleryTabs = ["All", "Kitchen", "Living Room", "Bedroom", "Wardrobe", "Bathroom", "Commercial", "3D Design"];
 
 // Real client feedback. The first two are transcribed verbatim from MNS
 // Interiors' own portfolio deck (WhatsApp thank-you messages from completed

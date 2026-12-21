@@ -4,6 +4,25 @@
 // uses this file must make that distinction clear to the visitor (a "3D
 // Concept" label/tag), so it never gets confused with the real, photographed
 // project galleries elsewhere on the site.
+// Premium 4K renders picked from the pendrive (newest client presentations).
+import p3dLivingGold from "@/assets/premium/3d-living-gold-accents.webp";
+import p3dDiningTerracotta from "@/assets/premium/3d-dining-terracotta-ceiling.webp";
+import p3dLivingMarbleMural from "@/assets/premium/3d-living-marble-tv-mural.webp";
+import p3dLivingForestMural from "@/assets/premium/3d-living-forest-mural.webp";
+import p3dTvWallMarbleSlats from "@/assets/premium/3d-tv-wall-marble-slats.webp";
+import p3dBedroomGinkgo from "@/assets/premium/3d-bedroom-gold-ginkgo.webp";
+import p3dBedroomMarbleHeadwall from "@/assets/premium/3d-bedroom-marble-headwall.webp";
+import p3dBedroomBlushScallop from "@/assets/premium/3d-bedroom-blush-scallop.webp";
+import p3dBedroomMint from "@/assets/premium/3d-bedroom-mint-panelled.webp";
+import p3dDiningBlushBar from "@/assets/premium/3d-dining-blush-bar.webp";
+import p3dKitchenMintIsland from "@/assets/premium/3d-kitchen-mint-island.webp";
+import p3dKitchenSage from "@/assets/premium/3d-kitchen-sage-ushape.webp";
+import p3dTvUnitWalnut from "@/assets/premium/3d-tv-unit-walnut-brass.webp";
+import p3dLivingOakSectional from "@/assets/premium/3d-living-oak-panel-sectional.webp";
+import p3dPoojaMarble from "@/assets/premium/3d-pooja-marble-backlit.webp";
+import p3dOfficeMarble from "@/assets/premium/3d-office-reception-marble.webp";
+import p3dOfficeWalnut from "@/assets/premium/3d-office-reception-walnut.webp";
+import p3dBedroomBlushWardrobe from "@/assets/premium/3d-bedroom-blush-wardrobe.webp";
 import syedLivingPinkSofa from "@/assets/renders/render-syed-living-pink-sofa.webp";
 import syedKitchenPassage from "@/assets/renders/render-syed-kitchen-passage.webp";
 import syedKitchenGreen from "@/assets/renders/render-syed-kitchen-green.webp";
@@ -16,14 +35,12 @@ import duplexBarUnit from "@/assets/renders/render-duplex-bar-unit.webp";
 import duplexBedroomArtPanel from "@/assets/renders/render-duplex-bedroom-art-panel.webp";
 import duplexBedroomDark from "@/assets/renders/render-duplex-bedroom-dark.webp";
 import duplexPoolVerticalGarden from "@/assets/renders/render-duplex-pool-vertical-garden.webp";
-import duplexHomeTheater from "@/assets/renders/render-duplex-home-theater.webp";
 import duplexBathroom from "@/assets/renders/render-duplex-bathroom.webp";
 import sumeastLiving from "@/assets/renders/render-sumeast-living.webp";
 import sumeastKitchenBlack from "@/assets/renders/render-sumeast-kitchen-black.webp";
 import sumeastBedroomSage from "@/assets/renders/render-sumeast-bedroom-sage.webp";
 import sumeastFoyerConsole from "@/assets/renders/render-sumeast-foyer-console.webp";
 import sumwestDiningArch from "@/assets/renders/render-sumwest-dining-arch.webp";
-import sumwestPoojaNiche from "@/assets/renders/render-sumwest-pooja-niche.webp";
 import sumwestBathroomVanity from "@/assets/renders/render-sumwest-bathroom-vanity.webp";
 import sumwestKitchenPink from "@/assets/renders/render-sumwest-kitchen-pink.webp";
 import sumwestBedroomSage from "@/assets/renders/render-sumwest-bedroom-sage.webp";
@@ -53,23 +70,18 @@ import newsetBedroomTerracottaWall from "@/assets/renders/render-newset-bedroom-
 import newsetBedroomDarkCeilingPendant from "@/assets/renders/render-newset-bedroom-dark-ceiling-pendant.webp";
 import newsetLivingBeigeSofa from "@/assets/renders/render-newset-living-beige-sofa.webp";
 import officeLoungeTvWall from "@/assets/renders/render-office-lounge-tv-wall.webp";
-import officeReceptionDesk from "@/assets/renders/render-office-reception-desk.webp";
 import officeLoungeSeating from "@/assets/renders/render-office-lounge-seating.webp";
 import newset2BedroomBlushGoldWardrobe from "@/assets/renders/render-newset2-bedroom-blush-gold-wardrobe.webp";
 import newset2LivingPinkSofaMarbleTv from "@/assets/renders/render-newset2-living-pink-sofa-marble-tv.webp";
 import newset2BedroomSageHerringboneWardrobe from "@/assets/renders/render-newset2-bedroom-sage-herringbone-wardrobe.webp";
 import newset3LivingWoodSlatDivider from "@/assets/renders/render-newset3-living-wood-slat-divider.webp";
-import newset3LivingWoodSlatDividerDay from "@/assets/renders/render-newset3-living-wood-slat-divider-day.webp";
 import newset3BedroomGoldCircleWardrobe from "@/assets/renders/render-newset3-bedroom-gold-circle-wardrobe.webp";
 import newset3BedroomTealCircularArt from "@/assets/renders/render-newset3-bedroom-teal-circular-art.webp";
-import newset3BedroomTealCircularArt2 from "@/assets/renders/render-newset3-bedroom-teal-circular-art-2.webp";
 import newset3BedroomFloralDressing from "@/assets/renders/render-newset3-bedroom-floral-dressing.webp";
 import newset3DiningGoldBaseTable from "@/assets/renders/render-newset3-dining-gold-base-table.webp";
 import newset3DiningMarbleStaircase from "@/assets/renders/render-newset3-dining-marble-staircase.webp";
 import newset3DiningWhiteChesterfield from "@/assets/renders/render-newset3-dining-white-chesterfield.webp";
 import newset3FoyerQuatrefoilCeiling from "@/assets/renders/render-newset3-foyer-quatrefoil-ceiling.webp";
-import newset3GymMirrorWall from "@/assets/renders/render-newset3-gym-mirror-wall.webp";
-import newset3GymMirrorWall2 from "@/assets/renders/render-newset3-gym-mirror-wall-2.webp";
 
 export type RenderRoom =
   | "Living Room"
@@ -93,6 +105,26 @@ export type RenderImage = {
 };
 
 export const renderImages: RenderImage[] = [
+  // ── premium picks first ──
+  { src: p3dLivingGold, title: "Living room with brass ring screens and walnut cove ceiling", room: "Living Room" },
+  { src: p3dDiningTerracotta, title: "Dining with terracotta chairs and wood-strip ceiling", room: "Dining" },
+  { src: p3dLivingMarbleMural, title: "Living room with marble TV wall and forest mural", room: "Living Room" },
+  { src: p3dBedroomGinkgo, title: "Bedroom with gold ginkgo wall art and fluted panels", room: "Bedroom" },
+  { src: p3dKitchenMintIsland, title: "Mint kitchen with breakfast island", room: "Kitchen" },
+  { src: p3dTvUnitWalnut, title: "Walnut TV wall with brass inlay lines", room: "Living Room" },
+  { src: p3dBedroomBlushScallop, title: "Blush bedroom with scalloped headboard wall", room: "Bedroom" },
+  { src: p3dPoojaMarble, title: "Backlit marble pooja room", room: "Pooja Unit" },
+  { src: p3dLivingForestMural, title: "Living room with hand-painted forest mural", room: "Living Room" },
+  { src: p3dBedroomMarbleHeadwall, title: "Bedroom with marble headwall and walnut fins", room: "Bedroom" },
+  { src: p3dKitchenSage, title: "Sage U-shaped kitchen with lit open shelves", room: "Kitchen" },
+  { src: p3dDiningBlushBar, title: "Dining with blush chairs and fluted bar counter", room: "Dining" },
+  { src: p3dTvWallMarbleSlats, title: "Marble TV panel framed in walnut slats", room: "Living Room" },
+  { src: p3dBedroomMint, title: "Mint panelled bedroom with glass wardrobe", room: "Bedroom" },
+  { src: p3dLivingOakSectional, title: "Living room with oak chevron panel and sectional", room: "Living Room" },
+  { src: p3dBedroomBlushWardrobe, title: "Blush bedroom with medallion wardrobe", room: "Bedroom" },
+  { src: p3dOfficeMarble, title: "Corporate reception with backlit marble wall", room: "Commercial" },
+  { src: p3dOfficeWalnut, title: "Corporate reception in walnut and stone", room: "Commercial" },
+
   { src: syedLivingPinkSofa, title: "Living room with checkerboard rug and blush sofa", room: "Living Room" },
   { src: pradeepLiving, title: "Living room with curved TV wall", room: "Living Room" },
   { src: pradeepLivingDiningStairs, title: "Open living, dining and staircase layout", room: "Living Room" },
@@ -106,7 +138,6 @@ export const renderImages: RenderImage[] = [
   { src: newsetLivingBeigeSofa, title: "Living room with beige sofa and panelled accent wall", room: "Living Room" },
   { src: newset2LivingPinkSofaMarbleTv, title: "Living room with blush sofa and marble-and-wood TV wall", room: "Living Room" },
   { src: newset3LivingWoodSlatDivider, title: "Living room with wood-slat privacy screen and hexagon TV wall", room: "Living Room" },
-  { src: newset3LivingWoodSlatDividerDay, title: "Living room with wood-slat screen, daylight view", room: "Living Room" },
 
   { src: syedBedroomGreenPanel, title: "Bedroom with sage-green tufted headboard wall", room: "Bedroom" },
   { src: syedBedroomDarkPanel, title: "Bedroom with charcoal panelled headboard wall", room: "Bedroom" },
@@ -128,7 +159,6 @@ export const renderImages: RenderImage[] = [
   { src: newset2BedroomSageHerringboneWardrobe, title: "Bedroom with sage wardrobe and herringbone panel door", room: "Bedroom" },
   { src: newset3BedroomGoldCircleWardrobe, title: "Bedroom with gold circular-handle wardrobe", room: "Bedroom" },
   { src: newset3BedroomTealCircularArt, title: "Bedroom with teal bedding and circular wall art", room: "Bedroom" },
-  { src: newset3BedroomTealCircularArt2, title: "Bedroom with teal bedding and circular wall art, another angle", room: "Bedroom" },
   { src: newset3BedroomFloralDressing, title: "Bedroom with floral wallpaper and dressing table", room: "Bedroom" },
 
   { src: syedKitchenGreen, title: "Bedroom with sage-green panelled wall and wood headboard", room: "Bedroom" },
@@ -148,7 +178,6 @@ export const renderImages: RenderImage[] = [
   { src: ramnagarKidsroomCloud, title: "Kids' room with cloud-motif headboard", room: "Kids Room" },
   { src: abhiKidsroomBunkLoft, title: "Kids' loft bunk room with starlit ceiling", room: "Kids Room" },
 
-  { src: sumwestPoojaNiche, title: "Backlit arched pooja niche", room: "Pooja Unit" },
   { src: abhiPoojaMandir, title: "Wood-panelled pooja unit", room: "Pooja Unit" },
 
   { src: duplexBathroom, title: "Bathroom with marble-look vanity wall", room: "Bathroom" },
@@ -157,7 +186,6 @@ export const renderImages: RenderImage[] = [
   { src: sumeastFoyerConsole, title: "White L-shaped kitchen with black worktop", room: "Kitchen" },
   { src: newset3FoyerQuatrefoilCeiling, title: "Foyer with quatrefoil ceiling pattern and gold mirrors", room: "Foyer" },
 
-  { src: duplexHomeTheater, title: "Home theatre with tiered recliner seating", room: "Home Theater" },
   { src: pradeepHomeTheaterBar, title: "Home theatre with backlit display bar", room: "Home Theater" },
   { src: duplexBarUnit, title: "Living room with open staircase and indoor garden", room: "Living Room" },
 
@@ -166,11 +194,8 @@ export const renderImages: RenderImage[] = [
   { src: duplexPoolVerticalGarden, title: "Courtyard pool with a vertical garden wall", room: "Outdoor" },
 
   { src: officeLoungeTvWall, title: "Office waiting lounge with wood-panel TV wall", room: "Commercial" },
-  { src: officeReceptionDesk, title: "Reception desk with backlit stone wall", room: "Commercial" },
   { src: officeLoungeSeating, title: "Office lounge seating area", room: "Commercial" },
 
-  { src: newset3GymMirrorWall, title: "Home gym with mirrored wall and treadmill", room: "Home Gym" },
-  { src: newset3GymMirrorWall2, title: "Home gym, another angle", room: "Home Gym" },
 ];
 
 export const renderRooms: RenderRoom[] = [
@@ -185,5 +210,4 @@ export const renderRooms: RenderRoom[] = [
   "Home Theater",
   "Outdoor",
   "Commercial",
-  "Home Gym",
 ];

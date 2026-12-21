@@ -3,7 +3,8 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { EstimateForm } from "@/components/site/EstimateForm";
 import { Faq } from "@/components/sections/Faq";
-import { brand, images } from "@/lib/site-data";
+import { brand } from "@/lib/site-data";
+import tvUnitWalnut from "@/assets/premium/3d-tv-unit-walnut-brass.webp";
 
 const title = "Contact MNS Interiors Vizag — Call, WhatsApp or Visit";
 const description =
@@ -30,7 +31,7 @@ function ContactPage() {
         eyebrow="Contact"
         title="Let's talk about your home"
         desc="Reach a design consultant directly — no forms queued behind a call centre."
-        image={images.foyer}
+        image={tvUnitWalnut}
       />
 
       <section className="container-x section-y">
