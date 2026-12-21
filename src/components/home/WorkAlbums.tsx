@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
+import { DrawLine } from "./DrawLine";
 import { renderImages } from "@/lib/render-images";
 import kitchenModular4 from "@/assets/portfolio/kitchen-modular-4.webp";
 import wardrobeChevron from "@/assets/portfolio/wardrobe-chevron-pattern.webp";
@@ -94,8 +95,13 @@ function MosaicCard({ images, label, to, wide }: { images: string[]; label: stri
 /** ROAR-style "albums" — rounded photo cards grouped by room, real work first. */
 export function WorkAlbums() {
   return (
-    <section id="work" className="bg-white py-16 sm:py-20 lg:py-24">
-      <div className="container-x">
+    <section id="work" className="relative overflow-hidden bg-[#FAF8F5] py-16 sm:py-20 lg:py-24">
+      <DrawLine
+        className="pointer-events-none absolute top-24 left-0 hidden h-[78%] w-full text-primary/35 lg:block"
+        viewBox="0 0 1000 600"
+        d="M1010 40 C 820 10, 760 150, 600 150 S 330 60, 220 210 S 60 420, 180 470 S 560 420, 640 560 S 900 620, 1010 520"
+      />
+      <div className="relative container-x">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <p className="font-label text-[0.66rem] font-semibold tracking-[0.3em] text-primary uppercase">Our work</p>

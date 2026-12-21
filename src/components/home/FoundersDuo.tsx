@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/site/Reveal";
+import { DrawLine } from "./DrawLine";
 import venkataSunilPhoto from "@/assets/founders/venkata-sunil.webp";
 import manoharPhoto from "@/assets/founders/manohar.webp";
 
@@ -48,7 +49,18 @@ function Photo({ p, tilt }: { p: typeof sunil; tilt: string }) {
 export function FoundersDuo() {
   return (
     <section id="founders" className="relative overflow-hidden bg-blueprint py-16 sm:py-20 lg:py-24">
-      <div className="container-x">
+      <DrawLine
+        className="pointer-events-none absolute inset-x-0 top-6 hidden h-[40%] text-primary/45 lg:block"
+        viewBox="0 0 1000 200"
+        d="M-10 150 C 120 40, 260 30, 330 90 S 450 190, 520 120 S 640 10, 760 60 S 920 170, 1010 70"
+      />
+      <DrawLine
+        className="pointer-events-none absolute inset-x-0 bottom-4 hidden h-[30%] text-primary/30 lg:block"
+        viewBox="0 0 1000 200"
+        d="M-10 60 C 150 160, 300 170, 420 110 S 620 20, 760 120 S 930 180, 1010 130"
+        delay={500}
+      />
+      <div className="relative container-x">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)_minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-8">
           <Reveal className="order-1 text-center lg:order-3">
             <p className="font-label text-[0.62rem] font-semibold tracking-[0.3em] text-ink/50 uppercase">

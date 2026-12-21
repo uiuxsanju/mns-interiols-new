@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomeHero } from "@/components/home/HomeHero";
+import { IntroLoader, useFirstVisit } from "@/components/home/IntroLoader";
 import { WorkAlbums } from "@/components/home/WorkAlbums";
 import { FoundersDuo } from "@/components/home/FoundersDuo";
 import { PhilosophyBand } from "@/components/home/PhilosophyBand";
@@ -27,9 +28,11 @@ function Index() {
   // → philosophy. The longer reference sections (services, process, clients,
   // memberships, FAQ, founder spotlight) live on About, Contact and the
   // category pages so this page stays quick to scan.
+  const firstVisit = useFirstVisit();
   return (
     <>
-      <HomeHero />
+      <IntroLoader active={firstVisit} />
+      <HomeHero introDelay={firstVisit ? 1500 : 350} />
       <WorkAlbums />
       <FoundersDuo />
       <StudioFilms />
