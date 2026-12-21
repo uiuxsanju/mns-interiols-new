@@ -399,8 +399,9 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   let drag: number | null = null;
   let angle = 0;
   let raf = 0;
-  let visible = true;
-  const start = performance.now() + opts.introDelay;
+  let visible = false;
+  // The sketch-to-colour intro starts the first time the room scrolls into view.
+  let start: number | null = null;
   const frameCbs: (() => void)[] = [];
   const BASE = 0;
 
@@ -410,6 +411,7 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
     if (!visible) return;
+    if (start === null) start = now + opts.introDelay;
     const t = (now - start) / 1000;
     // sketch first, then colour
     const lineK = opts.reducedMotion ? 1 : ease(t / 0.9);

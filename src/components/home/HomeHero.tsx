@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useEstimate } from "@/components/site/estimate-context";
 import mnsMark from "@/assets/home/mns-mark.webp";
 import { ProcessTicker } from "./ProcessTicker";
-import { Room3D } from "./Room3D";
+import { SketchTo3D } from "./SketchTo3D";
 
 const stats = [
   { value: "200+", label: "Projects" },
@@ -12,9 +12,10 @@ const stats = [
 ];
 
 /**
- * Home hero laid out like a drafting sheet: the line top-left, a living room
- * in real 3D under it, the brand and numbers on the right, a slow ticker of
- * the process underneath. On phones the brand comes first, as a title page.
+ * Home hero laid out like a drafting sheet: the line top-left, one of our 3D
+ * designs rendering out of its sketch under it, the brand and numbers on the
+ * right, a slow ticker of the process underneath. On phones the brand comes
+ * first, as a title page.
  */
 export function HomeHero({ introDelay = 700 }: { introDelay?: number }) {
   const { openEstimate } = useEstimate();
@@ -67,6 +68,7 @@ export function HomeHero({ introDelay = 700 }: { introDelay?: number }) {
               </div>
             ))}
           </dl>
+          <p className="mt-6 text-[0.8rem] text-ink/55">BNI · JCI · Meeting Millions member</p>
         </div>
 
         {/* Line + 3D design */}
@@ -99,8 +101,8 @@ export function HomeHero({ introDelay = 700 }: { introDelay?: number }) {
             </div>
           </div>
 
-          <div className="-mx-4 mt-4 sm:mx-0 lg:mt-0 lg:ml-[6%] lg:max-w-[640px] xl:ml-[10%]">
-            <Room3D delay={introDelay} />
+          <div className="mt-8 sm:mt-10 lg:-ml-8">
+            <SketchTo3D delay={introDelay} />
           </div>
         </div>
       </div>
