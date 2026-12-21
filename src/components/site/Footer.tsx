@@ -289,12 +289,15 @@ export function Footer() {
               <span className="min-w-0">
                 <span className="block text-[0.78rem] text-[#8A8177]">Call Us</span>
                 {[
-                  { text: brand.phone, href: brand.phoneHref },
-                  { text: brand.phone2, href: brand.phone2Href },
+                  { text: brand.phone, href: brand.phoneWa },
+                  { text: brand.phone2, href: brand.phone2Wa },
                 ].map((n) => (
                   <a
                     key={n.href}
                     href={n.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`WhatsApp ${n.text}`}
                     className="block py-2 text-[0.9rem] leading-snug font-medium whitespace-nowrap text-[#202020] transition-colors hover:text-[#A95F35] max-[375px]:text-[0.82rem] sm:text-[0.98rem]"
                   >
                     {n.text}
