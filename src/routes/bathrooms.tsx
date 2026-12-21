@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import duplexBathroom from "@/assets/renders/render-duplex-bathroom.webp";
 import { images } from "@/lib/site-data";
 import bathroomCircularPatternSink from "@/assets/portfolio/bathroom-circular-pattern-sink.webp";
 import washroomSinkRoundMirror from "@/assets/portfolio/washroom-sink-round-mirror-harsha.webp";
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/bathrooms")({
       eyebrow="Bathrooms"
       title="Stone, brass and dependable waterproofing"
       desc="Everything behind the tile matters as much as the finish. We rebuild slope, waterproofing and plumbing before the first tile goes down."
+      heroImage={duplexBathroom}
+      heroPosition="50% 60%"
       image={images.bathroom}
       intro={{
         heading: "Finished well, sealed better",

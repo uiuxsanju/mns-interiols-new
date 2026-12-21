@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle, Star } from "lucide-react";
 import { testimonials } from "@/lib/site-data";
 import { LowerHeading } from "@/components/site/LowerHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -43,15 +43,22 @@ function TestimonialCard({ t }: { t: (typeof testimonials)[number] }) {
           {t.project}
         </span>
       </div>
-      {"rating" in t && t.rating && (
+      {"rating" in t && t.rating ? (
         <div
-          className="relative z-[1] -mt-1 flex gap-0.5"
+          className="relative z-[1] -mt-1 flex h-4 items-center gap-0.5"
           aria-label={`${t.rating} out of 5 stars`}
         >
           {Array.from({ length: t.rating }).map((_, i) => (
             <Star key={i} className="h-3.5 w-3.5 fill-[#D9A15B] text-[#D9A15B]" />
           ))}
         </div>
+      ) : (
+        // These came as WhatsApp thank-you messages, which carry no star
+        // rating — say where they came from instead of inventing stars.
+        <p className="relative z-[1] -mt-1 flex h-4 items-center gap-1.5 text-[0.72rem] font-medium tracking-[0.04em] text-[#8A8177]">
+          <MessageCircle className="h-3.5 w-3.5 text-[#D9A15B]" aria-hidden />
+          Sent on WhatsApp
+        </p>
       )}
       <blockquote className="relative z-[1] mt-2 flex-1 text-[1.02rem] leading-relaxed text-[#171411] lg:text-[1.08rem]">
         {t.quote}

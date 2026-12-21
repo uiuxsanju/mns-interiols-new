@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import kitchenDining4 from "@/assets/portfolio/kitchen-dining-4.webp";
 import { images } from "@/lib/site-data";
 import kitchenGrayWhiteUshape from "@/assets/portfolio/kitchen-gray-white-ushape.webp";
 import kitchenGlassCabinet from "@/assets/portfolio/kitchen-glass-cabinet.webp";
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/modular-kitchens")({
       eyebrow="Modular Kitchen"
       title="A kitchen planned around how you cook"
       desc="Work triangles, tall-unit storage and finishes that survive Indian cooking — engineered, not assembled."
+      heroImage={kitchenDining4}
+      heroPosition="50% 55%"
       image={images.kitchen}
       intro={{
         heading: "Built for daily Indian cooking",

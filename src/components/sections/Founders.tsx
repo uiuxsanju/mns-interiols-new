@@ -15,7 +15,7 @@ const founders = [
     imgClass: "object-[50%_18%]",
   },
   {
-    name: "Mrs. Manohar T M S",
+    name: "Mr. Manohar T M S",
     position: "Co-Founder & Managing Partner",
     qualification: "MBA",
     desc: "Ensuring every project is delivered with quality, care and a focus on customer satisfaction.",
@@ -38,10 +38,10 @@ export function Founders() {
         />
 
         <div className="section-gap">
-          <div className="mx-auto flex max-w-4xl flex-col gap-6">
+          <div className="mx-auto grid max-w-4xl gap-6 lg:max-w-6xl lg:grid-cols-2">
             {founders.map((f, i) => (
               <Reveal key={f.name} as="article" delay={i * 90} className="flex-1">
-                <div className="relative flex h-full flex-col items-center gap-6 overflow-hidden rounded-[20px] border border-[#E5DED4] bg-gradient-to-br from-[#FBF6ED] to-[#F7F1E6] p-7 text-center shadow-[0_1px_2px_rgba(23,20,17,0.04),0_16px_36px_-26px_rgba(23,20,17,0.22)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(23,20,17,0.05),0_24px_48px_-28px_rgba(23,20,17,0.3)] sm:flex-row sm:items-center sm:gap-8 sm:p-8 sm:text-left lg:p-9">
+                <div className="relative flex h-full flex-col items-center gap-6 overflow-hidden rounded-[20px] border border-[#E5DED4] bg-gradient-to-br from-[#FBF6ED] to-[#F7F1E6] p-7 text-center shadow-[0_1px_2px_rgba(23,20,17,0.04),0_16px_36px_-26px_rgba(23,20,17,0.22)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(23,20,17,0.05),0_24px_48px_-28px_rgba(23,20,17,0.3)] sm:flex-row sm:items-center sm:gap-8 sm:p-8 sm:text-left lg:flex-col lg:gap-6 lg:p-9 lg:text-center">
                   {/* left accent bar */}
                   <span
                     aria-hidden
@@ -72,15 +72,15 @@ export function Founders() {
                     <p className="mt-2 text-[0.8rem] font-semibold tracking-[0.14em] text-[#B95827] uppercase">
                       {f.position}
                     </p>
-                    <p className="mt-2 flex items-center justify-center gap-2 text-sm text-[#6B625A] sm:justify-start">
+                    <p className="mt-2 flex items-center justify-center gap-2 text-sm text-[#6B625A] sm:justify-start lg:justify-center">
                       <GraduationCap className="h-4 w-4 shrink-0 text-[#B95827]" aria-hidden />
                       {f.qualification}
                     </p>
                     <span
                       aria-hidden
-                      className="mx-auto mt-5 block h-px w-12 bg-[#D9A15B]/60 sm:mx-0"
+                      className="mx-auto mt-5 block h-px w-12 bg-[#D9A15B]/60 sm:mx-0 lg:mx-auto"
                     />
-                    <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-[#6B625A]">
+                    <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-[#6B625A] lg:mx-auto">
                       {f.desc}
                     </p>
                   </div>

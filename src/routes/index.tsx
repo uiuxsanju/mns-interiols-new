@@ -40,7 +40,7 @@ function Index() {
       <Hero />
       <EstimateSection />
       <Categories />
-      <Gallery limit={12} />
+      <Gallery limit={6} />
       <Process />
       <Services />
       <StudioFilms />

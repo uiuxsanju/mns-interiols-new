@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import bedroomGreenAccent from "@/assets/portfolio/bedroom-green-accent.webp";
 import { images } from "@/lib/site-data";
 import bedroomTvWardrobeCombo from "@/assets/portfolio/bedroom-tv-wardrobe-combo.webp";
 import bunkBedKidsPink from "@/assets/portfolio/bunk-bed-kids-pink.webp";
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/bedrooms")({
       eyebrow="Bedrooms"
       title="Quiet rooms with generous storage"
       desc="Headboard panelling, hidden storage and lighting that dims down to bedtime without a single harsh source."
+      heroImage={bedroomGreenAccent}
+      heroPosition="50% 55%"
       image={images.bedroom}
       intro={{
         heading: "Calm palettes, serious storage",

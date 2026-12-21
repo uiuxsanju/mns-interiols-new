@@ -114,8 +114,8 @@ export const renderImages: RenderImage[] = [
   { src: duplexBedroomArtPanel, title: "Bedroom with framed art gallery wall", room: "Bedroom" },
   { src: duplexBedroomDark, title: "Bedroom with charcoal fluted headboard panel", room: "Bedroom" },
   { src: sumeastBedroomSage, title: "Bedroom with sage-green circular accent wall", room: "Bedroom" },
-  { src: sumwestBedroomSage, title: "Bedroom with sage wardrobe and window seat", room: "Bedroom" },
-  { src: pradeepBedroomTeal, title: "Bedroom with teal wardrobe shutters", room: "Bedroom" },
+  { src: sumwestBedroomSage, title: "Bedroom with full-height white wardrobe", room: "Bedroom" },
+  { src: pradeepBedroomTeal, title: "Bedroom with cream wardrobe wall and window seat", room: "Bedroom" },
   { src: ramnagarBedroomPinkArch, title: "Bedroom with blush arched feature wall", room: "Bedroom" },
   { src: abhiBedroomCream, title: "Bedroom with warm wood accent wall", room: "Bedroom" },
   { src: newsetBedroomWhiteWardrobe, title: "Bedroom with white wardrobe and floor mirror", room: "Bedroom" },
@@ -131,11 +131,11 @@ export const renderImages: RenderImage[] = [
   { src: newset3BedroomTealCircularArt2, title: "Bedroom with teal bedding and circular wall art, another angle", room: "Bedroom" },
   { src: newset3BedroomFloralDressing, title: "Bedroom with floral wallpaper and dressing table", room: "Bedroom" },
 
-  { src: syedKitchenGreen, title: "L-shaped kitchen in sage-green cabinetry", room: "Kitchen" },
+  { src: syedKitchenGreen, title: "Bedroom with sage-green panelled wall and wood headboard", room: "Bedroom" },
   { src: syedKitchenPassage, title: "Kitchen and dining pass-through", room: "Kitchen" },
   { src: sumeastKitchenBlack, title: "Kitchen with black-fronted appliances", room: "Kitchen" },
   { src: sumwestKitchenPink, title: "Kitchen in blush-pink gloss cabinetry", room: "Kitchen" },
-  { src: pradeepKitchenMint, title: "Kitchen in mint gloss cabinetry", room: "Kitchen" },
+  { src: pradeepKitchenMint, title: "Kitchen in blush-pink and grey gloss cabinetry", room: "Kitchen" },
   { src: ramnagarKitchen, title: "Kitchen in white and warm-wood tones", room: "Kitchen" },
   { src: abhiKitchenGreen, title: "Kitchen in olive-green cabinetry", room: "Kitchen" },
 
@@ -152,16 +152,16 @@ export const renderImages: RenderImage[] = [
   { src: abhiPoojaMandir, title: "Wood-panelled pooja unit", room: "Pooja Unit" },
 
   { src: duplexBathroom, title: "Bathroom with marble-look vanity wall", room: "Bathroom" },
-  { src: sumwestBathroomVanity, title: "Bathroom vanity with patterned feature wall", room: "Bathroom" },
+  { src: sumwestBathroomVanity, title: "Kitchen with blush-pink base units and pendant lights", room: "Kitchen" },
 
-  { src: sumeastFoyerConsole, title: "Foyer console with arched mirror", room: "Foyer" },
+  { src: sumeastFoyerConsole, title: "White L-shaped kitchen with black worktop", room: "Kitchen" },
   { src: newset3FoyerQuatrefoilCeiling, title: "Foyer with quatrefoil ceiling pattern and gold mirrors", room: "Foyer" },
 
   { src: duplexHomeTheater, title: "Home theatre with tiered recliner seating", room: "Home Theater" },
   { src: pradeepHomeTheaterBar, title: "Home theatre with backlit display bar", room: "Home Theater" },
-  { src: duplexBarUnit, title: "Home bar with backlit display shelving", room: "Home Theater" },
+  { src: duplexBarUnit, title: "Living room with open staircase and indoor garden", room: "Living Room" },
 
-  { src: pradeepHomeOffice, title: "Home office nook off the living room", room: "Home Office" },
+  { src: pradeepHomeOffice, title: "Bedroom with teal chevron wardrobe and window seat", room: "Bedroom" },
 
   { src: duplexPoolVerticalGarden, title: "Courtyard pool with a vertical garden wall", room: "Outdoor" },
 
@@ -183,7 +183,6 @@ export const renderRooms: RenderRoom[] = [
   "Bathroom",
   "Foyer",
   "Home Theater",
-  "Home Office",
   "Outdoor",
   "Commercial",
   "Home Gym",

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
+import livingRoomTv from "@/assets/portfolio/living-room-tv.webp";
 import { EstimateForm } from "@/components/site/EstimateForm";
 import { Process } from "@/components/sections/Process";
-import { images } from "@/lib/site-data";
 
 const title = "Free Interior Estimate in Vizag | MNS Interiors";
 const description =
@@ -35,7 +35,8 @@ function EstimatePage() {
         eyebrow="Free Estimate"
         title="Know what your interiors will cost"
         desc="Answer seven quick questions. A consultant prepares your itemised estimate and walks you through it."
-        image={images.kitchen}
+        image={livingRoomTv}
+        imagePosition="50% 50%"
       />
 
       <section className="container-x section-y">

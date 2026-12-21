@@ -287,7 +287,7 @@ export function Footer() {
                 <Phone className="h-5 w-5" strokeWidth={1.7} />
               </span>
               <span className="min-w-0">
-                <span className="block text-[0.78rem] text-[#8A8177]">Call Us</span>
+                <span className="block text-[0.78rem] text-[#8A8177]">Call / WhatsApp</span>
                 {[
                   { text: brand.phone, href: brand.phoneWa },
                   { text: brand.phone2, href: brand.phone2Wa },
@@ -344,15 +344,9 @@ export function Footer() {
               Designed by <span className="font-medium text-[#A95F35]">Sanju</span>
             </span>
           </p>
-          <div className="flex items-center gap-4">
-            <Link to="/contact" className="inline-flex min-h-11 items-center hover:text-[#A95F35]">
-              Privacy Policy
-            </Link>
-            <span aria-hidden className="h-4 w-px bg-[#D5C8B4]" />
-            <Link to="/contact" className="inline-flex min-h-11 items-center hover:text-[#A95F35]">
-              Terms &amp; Conditions
-            </Link>
-          </div>
+          <Link to="/contact" className="inline-flex min-h-11 items-center hover:text-[#A95F35]">
+            Contact Us
+          </Link>
         </div>
       </div>
     </footer>

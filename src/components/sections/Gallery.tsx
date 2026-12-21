@@ -83,14 +83,24 @@ export function Gallery({
           ))}
         </div>
 
-        <div className="mt-6 columns-2 gap-3 sm:mt-8 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5">
+        {/* Homepage preview (limit set): an even grid of square tiles so rows
+            line up. Full gallery page: masonry at each photo's own shape, so
+            nothing is cropped. */}
+        <div
+          className={cn(
+            "mt-6 sm:mt-8",
+            limit
+              ? "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
+              : "columns-2 gap-3 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5",
+          )}
+        >
           {items.map((item, i) => (
             <button
               key={`${item.title}-${i}`}
               onClick={() => setIndex(i)}
               className={cn(
                 "card-media group relative block w-full break-inside-avoid overflow-hidden rounded-2xl bg-card text-left shadow-card transition-shadow hover:shadow-lift",
-                i >= 6 && "max-sm:hidden",
+                limit && "flex flex-col",
               )}
             >
               {item.cat === "3D Design" && (
@@ -104,7 +114,7 @@ export function Gallery({
                 loading="lazy"
                 width={1200}
                 height={900}
-                className={cn("w-full object-cover", i % 3 === 1 ? "aspect-square" : "aspect-4/3")}
+                className={cn("w-full", limit ? "aspect-square object-cover" : "h-auto")}
               />
               <div className="flex flex-col gap-1 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
                 <span className="line-clamp-2 text-[0.78rem] leading-snug font-medium text-ink sm:truncate sm:text-sm">

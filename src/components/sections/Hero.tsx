@@ -15,7 +15,6 @@ const heroSlides: { image: string; alt: string; bakedTitle?: boolean }[] = [
     image: "/images/hero-1.webp",
     alt: "Living room with a backlit curved accent wall, terracotta and navy cushions",
   },
-  { image: "/images/hero-2.webp", alt: "Living room with a green accent wall, sectional sofa and marble-look flooring" },
   { image: "/images/hero-3.webp", alt: "Traditional Indian-style living and dining room with pendant lighting" },
   { image: "/images/hero-4.webp", alt: "Living room with a marble TV wall, wooden coffee table and armchair" },
   {

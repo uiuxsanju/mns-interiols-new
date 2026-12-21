@@ -12,16 +12,35 @@ export type ServicePageProps = {
   title: string;
   desc: string;
   image: string;
+  /** Wide photo for the top banner; falls back to `image`. */
+  heroImage?: string | undefined;
+  heroPosition?: string | undefined;
   intro: { heading: string; body: string; points: string[] };
   types: { title: string; desc: string; image: string }[];
   priceNote: string;
 };
 
-export function ServicePage({ eyebrow, title, desc, image, intro, types, priceNote }: ServicePageProps) {
+export function ServicePage({
+  eyebrow,
+  title,
+  desc,
+  image,
+  heroImage,
+  heroPosition,
+  intro,
+  types,
+  priceNote,
+}: ServicePageProps) {
   const { openEstimate } = useEstimate();
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} desc={desc} image={image} />
+      <PageHero
+        eyebrow={eyebrow}
+        title={title}
+        desc={desc}
+        image={heroImage ?? image}
+        imagePosition={heroPosition}
+      />
 
       <section className="container-x section-y">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
