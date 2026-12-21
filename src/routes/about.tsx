@@ -4,6 +4,10 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { FounderSpotlight } from "@/components/sections/FounderSpotlight";
+import { Founders } from "@/components/sections/Founders";
+import { Services } from "@/components/sections/Services";
+import { Clients } from "@/components/sections/Clients";
+import { Memberships } from "@/components/sections/Memberships";
 import { images } from "@/lib/site-data";
 
 const title = "About MNS Interiors — Interior Designers in Visakhapatnam";
@@ -82,7 +86,11 @@ function AboutPage() {
       </section>
 
       <FounderSpotlight />
+      <Founders />
       <WhyUs />
+      <Services />
+      <Clients />
+      <Memberships />
       <CtaBanner />
     </>
   );

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import wardrobeWoodSlidingWide from "@/assets/portfolio/wardrobe-wood-sliding-wide.webp";
 import { images } from "@/lib/site-data";
 import wardrobeWoodSliding2 from "@/assets/portfolio/wardrobe-wood-sliding-2.webp";
 import wardrobeTealWhiteSliding from "@/assets/portfolio/wardrobe-teal-white-sliding.webp";
@@ -23,8 +24,8 @@ export const Route = createFileRoute("/wardrobes")({
       eyebrow="Wardrobes"
       title="Storage that fits the wall and the wardrobe habit"
       desc="Floor-to-ceiling systems planned around what you actually own — sarees, suit-length hanging, luggage and linen."
-      heroImage={wardrobeWoodSliding2}
-      heroPosition="50% 45%"
+      heroImage={wardrobeWoodSlidingWide}
+      heroPosition="50% 50%"
       image={images.wardrobe}
       intro={{
         heading: "Designed to your ceiling, not to a catalogue",

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
+import livingBuddhaMural from "@/assets/portfolio/living-buddha-mural-tv-unit.webp";
 import { images } from "@/lib/site-data";
 import livingRoomTv from "@/assets/portfolio/living-room-tv.webp";
 import tvUnitMarbleWoodWall from "@/assets/portfolio/tv-unit-marble-wood-wall.webp";
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/living-rooms")({
       eyebrow="Living Room"
       title="The room your guests remember"
       desc="Media walls, seating plans, ceilings and lighting composed together so the space reads calm, not crowded."
+      heroImage={livingBuddhaMural}
+      heroPosition="50% 55%"
       image={images.living}
       intro={{
         heading: "Planned for hosting and for Tuesday nights",

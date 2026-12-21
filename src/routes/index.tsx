@@ -1,19 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero } from "@/components/sections/Hero";
-import { Categories } from "@/components/sections/Categories";
-import { EstimateSection } from "@/components/sections/EstimateSection";
-import { Process } from "@/components/sections/Process";
-import { WhyUs } from "@/components/sections/WhyUs";
-import { Gallery } from "@/components/sections/Gallery";
+import { HomeHero } from "@/components/home/HomeHero";
+import { WorkAlbums } from "@/components/home/WorkAlbums";
+import { FoundersDuo } from "@/components/home/FoundersDuo";
+import { PhilosophyBand } from "@/components/home/PhilosophyBand";
 import { StudioFilms } from "@/components/sections/StudioFilms";
-import { Founders } from "@/components/sections/Founders";
-import { FounderSpotlight } from "@/components/sections/FounderSpotlight";
-import { Clients } from "@/components/sections/Clients";
-import { Services } from "@/components/sections/Services";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { Memberships } from "@/components/sections/Memberships";
-import { CtaBanner } from "@/components/sections/CtaBanner";
-import { Faq } from "@/components/sections/Faq";
 
 const title = "MNS Interiors — Interior Designers in Visakhapatnam (Vizag)";
 const description =
@@ -32,26 +23,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  // Short, ROAR-style home: hero → work albums → founders → films → reviews
+  // → philosophy. The longer reference sections (services, process, clients,
+  // memberships, FAQ, founder spotlight) live on About, Contact and the
+  // category pages so this page stays quick to scan.
   return (
     <>
-      {/* Order alternates light and dark/photo sections so no two heavy
-          backgrounds sit next to each other. Repeated content was removed:
-          the old 14-tile Solutions grid (now the Categories section). */}
-      <Hero />
-      <EstimateSection />
-      <Categories />
-      <Gallery limit={6} />
-      <Process />
-      <Services />
+      <HomeHero />
+      <WorkAlbums />
+      <FoundersDuo />
       <StudioFilms />
-      <WhyUs />
-      <Clients />
       <Testimonials />
-      <Founders />
-      <FounderSpotlight />
-      <CtaBanner />
-      <Memberships />
-      <Faq />
+      <PhilosophyBand />
     </>
   );
 }

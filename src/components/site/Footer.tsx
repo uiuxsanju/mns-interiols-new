@@ -50,7 +50,7 @@ const cols: { title: string; links: FooterLink[] }[] = [
       { label: "Kitchen Ideas", to: "/modular-kitchens" },
       { label: "Bedroom Ideas", to: "/bedrooms" },
       { label: "Wardrobe Ideas", to: "/wardrobes" },
-      { label: "FAQ", to: "/", hash: "faq" },
+      { label: "FAQ", to: "/contact", hash: "faq" },
     ],
   },
 ];

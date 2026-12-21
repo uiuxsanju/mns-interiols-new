@@ -17,6 +17,12 @@ import lighting from "@/assets/portfolio/hexagon-marble-accent-chandelier.webp";
 import wallpaper from "@/assets/portfolio/wallpaper-geometric-accent.webp";
 import wallPaint from "@/assets/portfolio/bedroom-orange-accent.webp";
 import movableFurniture from "@/assets/portfolio/sofa-staircase.webp";
+import livingBuddhaMural from "@/assets/portfolio/living-buddha-mural-tv-unit.webp";
+import kitchenOrangeLshape from "@/assets/portfolio/kitchen-orange-lshape.webp";
+import wardrobeWoodWide from "@/assets/portfolio/wardrobe-wood-sliding-wide.webp";
+import tvWallFluted from "@/assets/portfolio/tv-wall-fluted-panel.webp";
+import restaurantDining from "@/assets/portfolio/restaurant-meet-eat-dining.webp";
+import salonWall from "@/assets/portfolio/salon-colour-block-wall.webp";
 import { renderImages } from "@/lib/render-images";
 
 // A curated subset of the photoreal 3D design-concept renders, shown in the
@@ -131,6 +137,12 @@ export const galleryItems = [
   { image: wardrobe, cat: "Wardrobe", title: "Two-tone sliding wardrobe" },
   { image: kids, cat: "Bedroom", title: "Bunk-bed kids room" },
   { image: ceiling, cat: "Living Room", title: "Spiral cove ceiling with marble TV wall" },
+  { image: livingBuddhaMural, cat: "Living Room", title: "Living room with Buddha mural wall and TV unit" },
+  { image: kitchenOrangeLshape, cat: "Kitchen", title: "L-shaped kitchen in orange and white" },
+  { image: wardrobeWoodWide, cat: "Wardrobe", title: "Full-wall sliding wardrobe in two wood tones" },
+  { image: tvWallFluted, cat: "Living Room", title: "Fluted-panel TV wall with marble inlay" },
+  { image: restaurantDining, cat: "Commercial", title: "Restaurant dining hall with wood-panel walls" },
+  { image: salonWall, cat: "Commercial", title: "Salon wash station with colour-block wall" },
   { image: heroPortfolio, cat: "Living Room", title: "Living room with wall-to-wall TV unit" },
   { image: office, cat: "Office", title: "Glass-partition office cabin" },
   { image: tvunit, cat: "Living Room", title: "TV unit with sliding glass panel" },
@@ -142,7 +154,7 @@ export const galleryItems = [
   ...curatedRenderItems,
 ];
 
-export const galleryTabs = ["All", "Kitchen", "Living Room", "Bedroom", "Wardrobe", "Bathroom", "Office", "3D Design"];
+export const galleryTabs = ["All", "Kitchen", "Living Room", "Bedroom", "Wardrobe", "Bathroom", "Office", "Commercial", "3D Design"];
 
 // Real client feedback. The first two are transcribed verbatim from MNS
 // Interiors' own portfolio deck (WhatsApp thank-you messages from completed

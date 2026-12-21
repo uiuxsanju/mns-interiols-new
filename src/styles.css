@@ -306,3 +306,28 @@
   }
 }
 
+/* ── ROAR-style home redesign helpers ─────────────────────────────── */
+@utility font-label {
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+@utility font-quote {
+  font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+}
+/* Faint drafting-paper grid used behind the home hero. */
+@utility bg-blueprint {
+  background-color: #faf8f5;
+  background-image:
+    linear-gradient(rgba(44, 37, 33, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 37, 33, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@keyframes mns-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: mns-marquee 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}

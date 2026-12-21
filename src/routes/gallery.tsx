@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Gallery } from "@/components/sections/Gallery";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { Categories } from "@/components/sections/Categories";
 import { images } from "@/lib/site-data";
 
 const title = "Interior Design Gallery — Real Vizag Projects | MNS Interiors";
@@ -30,6 +31,7 @@ function GalleryPage() {
         image={images.living}
       />
       <Gallery heading={false} />
+      <Categories />
       <CtaBanner />
     </>
   );
