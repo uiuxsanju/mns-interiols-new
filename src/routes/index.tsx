@@ -32,7 +32,7 @@ function Index() {
   return (
     <>
       <IntroLoader active={firstVisit} />
-      <HomeHero introDelay={firstVisit ? 1500 : 350} />
+      <HomeHero introDelay={firstVisit ? 2300 : 350} />
       <WorkAlbums />
       <FoundersDuo />
       <StudioFilms />
