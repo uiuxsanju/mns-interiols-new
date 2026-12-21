@@ -123,12 +123,12 @@ export function Header() {
               Get Free Estimate
             </Button>
             <p className="text-center text-sm text-muted-foreground">
-              Or call{" "}
-              <a href={brand.phoneHref} className="inline-flex min-h-11 items-center whitespace-nowrap text-ink hover:text-primary">
+              Or WhatsApp{" "}
+              <a href={brand.phoneWa} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center whitespace-nowrap text-ink hover:text-primary">
                 {brand.phone}
               </a>{" "}
               /{" "}
-              <a href={brand.phone2Href} className="inline-flex min-h-11 items-center whitespace-nowrap text-ink hover:text-primary">
+              <a href={brand.phone2Wa} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center whitespace-nowrap text-ink hover:text-primary">
                 {brand.phone2}
               </a>
             </p>

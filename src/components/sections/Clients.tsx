@@ -31,7 +31,7 @@ const clientGroups = [
     clients: [
       "Celest Flat Interiors — Gajuwaka",
       "Satish Garu — MVV City, PM Palem",
-      "Satish Garu — Koramanipalem, Gajuwaka",
+      "Satish Garu — Kurmannapalem, Gajuwaka",
       "MK Gold Coast Apartments — Vizag",
       "Sujatha Nagar Site Interiors",
     ],

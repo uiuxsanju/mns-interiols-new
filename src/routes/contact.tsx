@@ -43,11 +43,11 @@ function ContactPage() {
                   <Phone className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">Phone</span>
-                  <a href={brand.phoneHref} className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary">
+                  <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">Phone / WhatsApp</span>
+                  <a href={brand.phoneWa} target="_blank" rel="noreferrer noopener" className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary">
                     {brand.phone}
                   </a>
-                  <a href={brand.phone2Href} className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary">
+                  <a href={brand.phone2Wa} target="_blank" rel="noreferrer noopener" className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary">
                     {brand.phone2}
                   </a>
                 </span>
