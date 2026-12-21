@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/lib/site-data";
-import mnsMark from "@/assets/home/mns-mark.webp";
+import logoFull from "@/assets/mns-logo-full.webp";
 import { useEstimate } from "./estimate-context";
 import { cn } from "@/lib/utils";
 import { useScrollLock } from "@/lib/use-scroll-lock";
@@ -30,29 +30,20 @@ const rooms = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { openEstimate } = useEstimate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/";
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-      setPastHero(window.scrollY > 360);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useScrollLock(menuOpen);
-
-  // On Home the hero already carries the big logo, so the header logo
-  // only slides in once you scroll past it (as on the reference site).
-  const showLogo = !isHome || pastHero || menuOpen;
 
   return (
     <header
@@ -73,7 +64,21 @@ export function Header() {
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </Button>
 
-        <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
+        <Link
+          to="/"
+          aria-label={`${brand.name} — home`}
+          className="absolute left-1/2 flex -translate-x-1/2 items-center lg:static lg:translate-x-0"
+        >
+          <img
+            src={logoFull}
+            alt={`${brand.name} — ${brand.tagline}`}
+            width={1366}
+            height={256}
+            className="h-8 w-auto max-w-[52vw] object-contain sm:h-9 lg:h-10"
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-6 lg:ml-auto lg:flex xl:gap-8">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -94,24 +99,11 @@ export function Header() {
           </button>
         </nav>
 
-        <Link
-          to="/"
-          aria-label={`${brand.name} — home`}
-          className={cn(
-            "absolute left-1/2 flex -translate-x-1/2 items-center gap-2.5 transition-all duration-500 lg:static lg:ml-auto lg:translate-x-0",
-            showLogo ? "opacity-100" : "pointer-events-none -translate-y-1 opacity-0 lg:translate-y-0",
-          )}
-        >
-          <img src={mnsMark} alt="" width={480} height={334} className="h-6 w-auto lg:h-7" />
-          <span className="font-label text-[0.95rem] leading-none font-semibold whitespace-nowrap text-primary uppercase lg:text-[1.05rem]">
-            MNS Interiors
-          </span>
-        </Link>
 
         <div className="flex items-center gap-1 lg:hidden">
           <SearchButton />
         </div>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 lg:ml-6 lg:flex">
           <SearchButton />
         </div>
       </div>
