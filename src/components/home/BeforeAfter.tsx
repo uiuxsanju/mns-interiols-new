@@ -42,15 +42,14 @@ export function BeforeAfter() {
           </div>
           <InView className="fade-up lg:col-span-4 lg:col-start-9">
             <p className="text-[0.98rem] leading-relaxed text-muted-foreground">
-              Slide across one of our living-room designs: the concept sketch on the left, the 3D
-              render we made from it on the right. You approve this view before any work starts on
-              site.
+              Slide across one of our living-room designs to see the same room as a pencil sketch
+              and as the finished 3D render — the view you approve before any work starts on site.
             </p>
           </InView>
         </div>
 
         <div
-          className="mt-10 flex flex-wrap gap-2 lg:mt-14"
+          className="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0 lg:mt-14"
           role="tablist"
           aria-label="Choose a design"
         >
@@ -65,7 +64,7 @@ export function BeforeAfter() {
                 setPos(52);
               }}
               className={cn(
-                "rounded-full border px-4 py-2 text-[0.85rem] font-semibold transition-colors",
+                "shrink-0 rounded-full border px-4 py-2 text-[0.85rem] font-semibold whitespace-nowrap transition-colors",
                 p.id === pairId
                   ? "border-ink bg-ink text-white"
                   : "border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink",
@@ -82,8 +81,8 @@ export function BeforeAfter() {
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
-          className="relative mt-6 cursor-ew-resize touch-pan-y overflow-hidden rounded-[2px] bg-[#F4F1EC] select-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-primary"
-          style={{ aspectRatio: `${pair.w} / ${pair.h}` }}
+          className="relative mt-6 aspect-[4/3] cursor-ew-resize touch-pan-y overflow-hidden rounded-[2px] sm:aspect-(--ar) bg-[#F4F1EC] select-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-primary"
+          style={{ ["--ar" as string]: `${pair.w} / ${pair.h}` }}
         >
           <img
             key={`${pair.id}-after`}
@@ -101,7 +100,7 @@ export function BeforeAfter() {
               src={pair.before}
               srcSet={srcSetOf(pair.before, pair.w)}
               sizes="(min-width: 1280px) 1200px, 100vw"
-              alt={`${pair.label} — concept sketch`}
+              alt={`${pair.label} — pencil sketch`}
               loading="lazy"
               draggable={false}
               className="absolute inset-0 h-full w-full object-cover"
@@ -109,7 +108,7 @@ export function BeforeAfter() {
           </div>
 
           <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.1em] text-ink/75 uppercase sm:top-5 sm:left-5">
-            Concept sketch
+            Sketch
           </span>
           <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-ink/80 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.1em] text-white uppercase sm:top-5 sm:right-5">
             3D render
