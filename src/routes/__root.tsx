@@ -34,20 +34,8 @@ const localBusiness = {
   logo: `${siteUrl}/icon-512.png`,
   telephone: "+91-8074808099",
   contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-8074808099",
-      contactType: "customer service",
-      areaServed: "IN",
-      availableLanguage: ["English", "Telugu", "Hindi"],
-    },
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-8309315989",
-      contactType: "sales",
-      areaServed: "IN",
-      availableLanguage: ["English", "Telugu", "Hindi"],
-    },
+    { "@type": "ContactPoint", telephone: "+91-8074808099", contactType: "customer service", areaServed: "IN", availableLanguage: ["English", "Telugu", "Hindi"] },
+    { "@type": "ContactPoint", telephone: "+91-8309315989", contactType: "sales", areaServed: "IN", availableLanguage: ["English", "Telugu", "Hindi"] },
   ],
   email: brand.email,
   address: {
@@ -58,19 +46,10 @@ const localBusiness = {
     postalCode: "530048",
     addressCountry: "IN",
   },
-  hasMap:
-    "https://www.google.com/maps/search/?api=1&query=MNS+Interiors+VUDA+Colony+Madhurawada+Visakhapatnam+530048",
+  hasMap: "https://www.google.com/maps/search/?api=1&query=MNS+Interiors+VUDA+Colony+Madhurawada+Visakhapatnam+530048",
   founder: [
-    {
-      "@type": "Person",
-      name: "E. Venkata Sunil",
-      jobTitle: "Founder & Principal Designer",
-    },
-    {
-      "@type": "Person",
-      name: "T.M.S. Manohar",
-      jobTitle: "Co-Founder & Managing Partner",
-    },
+    { "@type": "Person", name: "E. Venkata Sunil", jobTitle: "Founder & Principal Designer" },
+    { "@type": "Person", name: "T.M.S. Manohar", jobTitle: "Co-Founder & Managing Partner" },
   ],
   sameAs: [
     "https://www.instagram.com/mnsinteriors/",
@@ -88,14 +67,7 @@ const localBusiness = {
     "3D interior visualisation",
     "Home renovation",
   ],
-  areaServed: [
-    "Visakhapatnam",
-    "Gajuwaka",
-    "Madhurawada",
-    "Simhachalam",
-    "Narsipatnam",
-    "Ranasthalam",
-  ],
+  areaServed: ["Visakhapatnam", "Gajuwaka", "Madhurawada", "Simhachalam", "Narsipatnam", "Ranasthalam"],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -167,9 +139,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      {
-        title: "MNS Interiors — Interior Designers in Visakhapatnam (Vizag)",
-      },
+      { title: "MNS Interiors — Interior Designers in Visakhapatnam (Vizag)" },
       {
         name: "description",
         content:
@@ -189,10 +159,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.placename", content: "Visakhapatnam" },
     ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(localBusiness),
-      },
+      { type: "application/ld+json", children: JSON.stringify(localBusiness) },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -206,25 +173,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
+      },
       // Favicon set generated from the existing MNS Interiors logo mark.
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      {
-        rel: "icon",
-        href: "/favicon-32x32.png",
-        type: "image/png",
-        sizes: "32x32",
-      },
-      {
-        rel: "icon",
-        href: "/favicon-16x16.png",
-        type: "image/png",
-        sizes: "16x16",
-      },
-      {
-        rel: "apple-touch-icon",
-        href: "/apple-touch-icon.png",
-        sizes: "180x180",
-      },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),

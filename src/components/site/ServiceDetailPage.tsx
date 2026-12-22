@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Lightbox } from "@/components/site/Lightbox";
 import { brand, waLink } from "@/lib/site-data";
 import { getRelatedServices, type ServiceItem } from "@/lib/services-data";
-import { LineReveal, MaskImage } from "@/components/motion/in-view";
 
 export function ServiceDetailPage({ service }: { service: ServiceItem }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -15,36 +14,27 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
   return (
     <>
       {/* Hero */}
-      <section className="bg-paper">
-        <div className="container-x pt-8 pb-8 sm:pt-12 lg:pt-16 lg:pb-10">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[0.8rem] text-muted-foreground"
-          >
-            <Link to="/services" className="inline-flex min-h-8 items-center hover:text-primary">
-              Services
-            </Link>
-            <ChevronRight className="h-3 w-3" aria-hidden />
-            <span className="truncate text-ink">{service.title}</span>
-          </nav>
-          <div className="mt-4 grid gap-5 lg:grid-cols-12 lg:items-end">
-            <LineReveal
-              as="h1"
-              lines={[service.title]}
-              className="text-[clamp(2.4rem,1.6rem+3.4vw,4.6rem)] leading-[1.02] text-balance lg:col-span-8"
-            />
-            <p className="max-w-md text-[1rem] leading-relaxed text-muted-foreground lg:col-span-4 lg:pb-2">
-              {service.shortDesc}
-            </p>
-          </div>
-        </div>
-        <div className="container-x">
-          <MaskImage
+      <section className="relative">
+        <div className="h-[46vh] min-h-80 w-full overflow-hidden sm:h-[52vh]">
+          <img
             src={service.heroImage}
             alt={`${service.title} by MNS Interiors`}
-            eager
-            className="aspect-[4/3] rounded-[2px] bg-taupe/30 sm:aspect-[16/8] lg:aspect-[21/8]"
+            className="h-full w-full object-cover"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
+        </div>
+        <div className="container-x absolute inset-x-0 bottom-0 pb-8">
+          <nav className="mb-3 flex items-center gap-1.5 text-xs text-background/80">
+            <Link to="/" hash="services" className="inline-flex min-h-8 items-center hover:text-background">
+              Services
+            </Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="truncate text-background">{service.title}</span>
+          </nav>
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-background sm:text-4xl lg:text-5xl">
+            {service.title}
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm text-background/85 sm:text-base">{service.shortDesc}</p>
         </div>
       </section>
 
@@ -154,10 +144,11 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
       {/* Back to services */}
       <section className="container-x pb-20">
         <Link
-          to="/services"
+          to="/"
+          hash="services"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" /> All services
+          <ArrowLeft className="h-4 w-4" /> Back to Services
         </Link>
       </section>
     </>

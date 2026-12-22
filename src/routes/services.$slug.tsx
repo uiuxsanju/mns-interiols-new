@@ -17,12 +17,7 @@ export const Route = createFileRoute("/services/$slug")({
     const description = `${service.shortDesc} ${service.intro}`.slice(0, 155);
     return {
       ...pageHead({ path: `/services/${params.slug}`, title, description }),
-      scripts: [
-        breadcrumbLd([
-          { name: "Services", path: "/services" },
-          { name: service.title, path: `/services/${params.slug}` },
-        ]),
-      ],
+      scripts: [breadcrumbLd([{ name: service.title, path: `/services/${params.slug}` }])],
     };
   },
   component: RouteComponent,

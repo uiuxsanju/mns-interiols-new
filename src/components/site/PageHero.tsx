@@ -1,8 +1,6 @@
-import { Kicker, LineReveal, MaskImage } from "@/components/motion/in-view";
-
 /**
- * Inner-page opening: an editorial headline with its summary beside it,
- * then one wide photograph revealed beneath.
+ * Inner-page header in the same drafting-sheet style as Home: the words on
+ * the left over a faint grid, one big rounded photo on the right.
  */
 export function PageHero({
   eyebrow,
@@ -19,32 +17,32 @@ export function PageHero({
   imagePosition?: string | undefined;
 }) {
   return (
-    <section className="relative isolate bg-paper">
-      <div className="container-x pt-10 pb-8 sm:pt-14 lg:pt-20 lg:pb-12">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <Kicker>{eyebrow}</Kicker>
-            <LineReveal
-              as="h1"
-              lines={[title]}
-              className="mt-5 text-[clamp(2.5rem,1.6rem+3.8vw,5rem)] leading-[1.02] text-balance"
+    <section className="relative isolate overflow-hidden border-b border-ink/10 bg-blueprint">
+      <div className="container-x grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
+        <div className="rise-in lg:col-span-5">
+          <p className="font-label flex items-center gap-3 text-[0.6rem] font-medium tracking-[0.32em] text-ink/55 uppercase">
+            <span aria-hidden className="h-px w-8 bg-primary" />
+            {eyebrow}
+          </p>
+          <h1 className="mt-4 font-sans text-[2.2rem] leading-[1.05] font-light tracking-[-0.025em] text-balance text-[#1F1915] sm:text-[2.9rem] lg:text-[3.3rem]">
+            {title}
+            <span className="text-primary">.</span>
+          </h1>
+          <span aria-hidden className="mt-6 block h-px w-10 bg-ink/70" />
+          <p className="mt-5 max-w-md text-[0.9rem] leading-relaxed text-ink/60 sm:text-[0.95rem]">{desc}</p>
+        </div>
+        <div className="lg:col-span-7">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[30px] bg-[#EFE9E1] shadow-[0_30px_60px_-38px_rgba(44,37,33,0.6)]">
+            <img
+              src={image}
+              alt={title}
+              width={1600}
+              height={1000}
+              className="h-full w-full object-cover"
+              style={{ objectPosition: imagePosition }}
             />
           </div>
-          <p className="rise-in max-w-md text-[0.98rem] leading-relaxed text-muted-foreground lg:col-span-4 lg:pb-3">
-            {desc}
-          </p>
         </div>
-      </div>
-      <div className="container-x">
-        <MaskImage
-          src={image}
-          alt={title}
-          width={1600}
-          height={1000}
-          eager
-          className="aspect-[4/3] rounded-[2px] bg-taupe/30 sm:aspect-[16/8] lg:aspect-[21/8]"
-          imgStyle={{ objectPosition: imagePosition }}
-        />
       </div>
     </section>
   );

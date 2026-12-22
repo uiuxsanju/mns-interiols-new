@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import livingRoomTv from "@/assets/portfolio/living-room-tv.webp";
 import { EstimateForm } from "@/components/site/EstimateForm";
-import { ProcessSteps } from "@/components/home/ProcessSteps";
+import { Process } from "@/components/sections/Process";
 import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Free Interior Estimate in Vizag | MNS Interiors";
@@ -39,7 +39,7 @@ function EstimatePage() {
       <section className="container-x section-y">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <h2 className="text-h2">What you get</h2>
+            <h2 className="text-3xl sm:text-4xl">What you get</h2>
             <ul className="mt-8 space-y-4">
               {promises.map((p) => (
                 <li key={p} className="flex gap-3">
@@ -49,13 +49,13 @@ function EstimatePage() {
               ))}
             </ul>
           </div>
-          <div className="rounded-[4px] border border-border bg-card p-7 shadow-[0_30px_60px_-45px_rgba(34,33,31,0.5)] lg:p-9">
+          <div className="rounded-2xl border border-border bg-card p-7 shadow-card lg:p-9">
             <EstimateForm />
           </div>
         </div>
       </section>
 
-      <ProcessSteps />
+      <Process />
     </>
   );
 }

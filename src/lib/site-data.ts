@@ -73,12 +73,9 @@ export const brand = {
   phoneHref: "tel:+918074808099",
   phone2: "+91 83093 15989",
   phone2Href: "tel:+918309315989",
-  phoneWa:
-    "https://wa.me/918074808099?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
-  phone2Wa:
-    "https://wa.me/918309315989?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
-  whatsapp:
-    "https://wa.me/918074808099?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
+  phoneWa: "https://wa.me/918074808099?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
+  phone2Wa: "https://wa.me/918309315989?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
+  whatsapp: "https://wa.me/918074808099?text=Hi%20MNS%20Interiors%2C%20I%27d%20like%20a%20free%20estimate",
   email: "mnsinteriorsvizag@gmail.com",
   address: "VUDA Colony, Madhurawada, Visakhapatnam 530048",
 };
@@ -88,9 +85,9 @@ export const whatsappNumber = "918074808099";
 export const waLink = (message: string) =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-// The production address — canonical URLs, Open Graph, schema, sitemap.xml
-// and robots.txt all point here.
-export const siteUrl = "https://www.mnsinteriors.com";
+// The live address. Change this (and public/sitemap.xml + robots.txt) when the
+// site moves to its own domain, e.g. https://www.mnsinteriors.in
+export const siteUrl = "https://mns-interiols-new.vercel.app";
 
 export const portfolioPdfUrl = "/mns-interiors-portfolio.pdf";
 
@@ -102,66 +99,16 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  {
-    title: "Modular Kitchens",
-    desc: "Ergonomic layouts with lifetime hardware.",
-    image: kitchen,
-    to: "/modular-kitchens",
-  },
-  {
-    title: "Living Rooms",
-    desc: "Warm, editorial spaces built to host.",
-    image: living,
-    to: "/living-rooms",
-  },
-  {
-    title: "Bedrooms",
-    desc: "Quiet palettes and considered storage.",
-    image: bedroom,
-    to: "/bedrooms",
-  },
-  {
-    title: "Wardrobes",
-    desc: "Sliding, hinged and walk-in systems.",
-    image: wardrobe,
-    to: "/wardrobes",
-  },
-  {
-    title: "Bathrooms",
-    desc: "Stone, brass and soft-lit calm.",
-    image: bathroom,
-    to: "/bathrooms",
-  },
-  {
-    title: "Home Office",
-    desc: "Focused corners that disappear after work.",
-    image: office,
-    to: "/home-office",
-  },
-  {
-    title: "Pooja Rooms",
-    desc: "Crafted mandirs with layered lighting.",
-    image: pooja,
-    to: "/gallery",
-  },
-  {
-    title: "TV Units",
-    desc: "Panelled walls with hidden storage.",
-    image: tvunit,
-    to: "/gallery",
-  },
-  {
-    title: "False Ceilings",
-    desc: "Cove profiles and precision lighting.",
-    image: ceiling,
-    to: "/gallery",
-  },
-  {
-    title: "Space Saving Furniture",
-    desc: "Every inch earns its place.",
-    image: spacesaving,
-    to: "/gallery",
-  },
+  { title: "Modular Kitchens", desc: "Ergonomic layouts with lifetime hardware.", image: kitchen, to: "/modular-kitchens" },
+  { title: "Living Rooms", desc: "Warm, editorial spaces built to host.", image: living, to: "/living-rooms" },
+  { title: "Bedrooms", desc: "Quiet palettes and considered storage.", image: bedroom, to: "/bedrooms" },
+  { title: "Wardrobes", desc: "Sliding, hinged and walk-in systems.", image: wardrobe, to: "/wardrobes" },
+  { title: "Bathrooms", desc: "Stone, brass and soft-lit calm.", image: bathroom, to: "/bathrooms" },
+  { title: "Home Office", desc: "Focused corners that disappear after work.", image: office, to: "/home-office" },
+  { title: "Pooja Rooms", desc: "Crafted mandirs with layered lighting.", image: pooja, to: "/gallery" },
+  { title: "TV Units", desc: "Panelled walls with hidden storage.", image: tvunit, to: "/gallery" },
+  { title: "False Ceilings", desc: "Cove profiles and precision lighting.", image: ceiling, to: "/gallery" },
+  { title: "Space Saving Furniture", desc: "Every inch earns its place.", image: spacesaving, to: "/gallery" },
 ];
 
 export const solutions = [
@@ -182,150 +129,45 @@ export const solutions = [
 ];
 
 export const processSteps = [
-  {
-    no: "01",
-    title: "Consultation",
-    desc: "Share your home plan, timeline and budget.",
-  },
-  {
-    no: "02",
-    title: "Meet Your Designer",
-    desc: "A dedicated designer visits your site.",
-  },
-  {
-    no: "03",
-    title: "Design & Visualisation",
-    desc: "3D walkthroughs of every room.",
-  },
-  {
-    no: "04",
-    title: "Finalise Design",
-    desc: "Lock materials, finishes and pricing.",
-  },
-  {
-    no: "05",
-    title: "Manufacturing",
-    desc: "Precision-built at our own factory.",
-  },
-  {
-    no: "06",
-    title: "Installation",
-    desc: "Supervised, dust-controlled fit-out.",
-  },
+  { no: "01", title: "Consultation", desc: "Share your home plan, timeline and budget." },
+  { no: "02", title: "Meet Your Designer", desc: "A dedicated designer visits your site." },
+  { no: "03", title: "Design & Visualisation", desc: "3D walkthroughs of every room." },
+  { no: "04", title: "Finalise Design", desc: "Lock materials, finishes and pricing." },
+  { no: "05", title: "Manufacturing", desc: "Precision-built at our own factory." },
+  { no: "06", title: "Installation", desc: "Supervised, dust-controlled fit-out." },
   { no: "07", title: "Move In", desc: "Deep-cleaned, handover with warranty." },
 ];
 
 export const galleryItems = [
-  {
-    image: realTvUnitBacklit,
-    cat: "Living Room",
-    title: "Backlit TV unit with marble inlay, Pendurthi",
-  },
-  {
-    image: realBedroomLed,
-    cat: "Bedroom",
-    title: "Master bedroom with LED floating bed, Pendurthi",
-  },
-  {
-    image: kitchen,
-    cat: "Kitchen",
-    title: "L-shaped kitchen with cove lighting",
-  },
-  {
-    image: bedroom,
-    cat: "Bedroom",
-    title: "Bedroom with panelled headboard wall",
-  },
+  { image: realTvUnitBacklit, cat: "Living Room", title: "Backlit TV unit with marble inlay, Pendurthi" },
+  { image: realBedroomLed, cat: "Bedroom", title: "Master bedroom with LED floating bed, Pendurthi" },
+  { image: kitchen, cat: "Kitchen", title: "L-shaped kitchen with cove lighting" },
+  { image: bedroom, cat: "Bedroom", title: "Bedroom with panelled headboard wall" },
   { image: bathroom, cat: "Bathroom", title: "Vanity with backlit mirror" },
   { image: wardrobe, cat: "Wardrobe", title: "Two-tone sliding wardrobe" },
   { image: kids, cat: "Bedroom", title: "Bunk-bed kids room" },
-  {
-    image: ceiling,
-    cat: "Living Room",
-    title: "Spiral cove ceiling with marble TV wall",
-  },
-  {
-    image: livingBuddhaMural,
-    cat: "Living Room",
-    title: "Living room with Buddha mural wall and TV unit",
-  },
-  {
-    image: kitchenOrangeLshape,
-    cat: "Kitchen",
-    title: "L-shaped kitchen in orange and white",
-  },
-  {
-    image: wardrobeWoodWide,
-    cat: "Wardrobe",
-    title: "Full-wall sliding wardrobe in two wood tones",
-  },
-  {
-    image: tvWallFluted,
-    cat: "Living Room",
-    title: "Fluted-panel TV wall with marble inlay",
-  },
-  {
-    image: restaurantDining,
-    cat: "Commercial",
-    title: "Restaurant dining hall with wood-panel walls",
-  },
-  {
-    image: salonWall,
-    cat: "Commercial",
-    title: "Salon wash station with colour-block wall",
-  },
-  {
-    image: heroPortfolio,
-    cat: "Living Room",
-    title: "Living room with wall-to-wall TV unit",
-  },
-  {
-    image: realCarvedDoor,
-    cat: "Living Room",
-    title: "Hand-carved teak main door",
-  },
-  {
-    image: realPoojaCircle,
-    cat: "Living Room",
-    title: "Backlit circular pooja niche",
-  },
-  {
-    image: realDisplayUnit,
-    cat: "Living Room",
-    title: "Backlit wood display unit",
-  },
-  {
-    image: realLivingMarbleView,
-    cat: "Living Room",
-    title: "Marble feature wall with a hill view",
-  },
-  {
-    image: realKitchenGrey,
-    cat: "Kitchen",
-    title: "Grey gloss kitchen with island counter",
-  },
+  { image: ceiling, cat: "Living Room", title: "Spiral cove ceiling with marble TV wall" },
+  { image: livingBuddhaMural, cat: "Living Room", title: "Living room with Buddha mural wall and TV unit" },
+  { image: kitchenOrangeLshape, cat: "Kitchen", title: "L-shaped kitchen in orange and white" },
+  { image: wardrobeWoodWide, cat: "Wardrobe", title: "Full-wall sliding wardrobe in two wood tones" },
+  { image: tvWallFluted, cat: "Living Room", title: "Fluted-panel TV wall with marble inlay" },
+  { image: restaurantDining, cat: "Commercial", title: "Restaurant dining hall with wood-panel walls" },
+  { image: salonWall, cat: "Commercial", title: "Salon wash station with colour-block wall" },
+  { image: heroPortfolio, cat: "Living Room", title: "Living room with wall-to-wall TV unit" },
+  { image: realCarvedDoor, cat: "Living Room", title: "Hand-carved teak main door" },
+  { image: realPoojaCircle, cat: "Living Room", title: "Backlit circular pooja niche" },
+  { image: realDisplayUnit, cat: "Living Room", title: "Backlit wood display unit" },
+  { image: realLivingMarbleView, cat: "Living Room", title: "Marble feature wall with a hill view" },
+  { image: realKitchenGrey, cat: "Kitchen", title: "Grey gloss kitchen with island counter" },
   { image: crockery, cat: "Kitchen", title: "Glass-front display & bar unit" },
-  {
-    image: spacesaving,
-    cat: "Bedroom",
-    title: "Wardrobe with marble finish & window seat",
-  },
+  { image: spacesaving, cat: "Bedroom", title: "Wardrobe with marble finish & window seat" },
   { image: pooja, cat: "Living Room", title: "CNC jali pooja unit" },
   { image: foyer, cat: "Living Room", title: "Hexagon-panel foyer wall" },
   { image: living, cat: "Living Room", title: "Marble-backed TV wall" },
   ...curatedRenderItems,
 ];
 
-export const galleryTabs = [
-  "All",
-  "Kitchen",
-  "Living Room",
-  "Bedroom",
-  "Wardrobe",
-  "Bathroom",
-  "Commercial",
-  "3D Design",
-];
+export const galleryTabs = ["All", "Kitchen", "Living Room", "Bedroom", "Wardrobe", "Bathroom", "Commercial", "3D Design"];
 
 // Real client feedback. The first two are transcribed verbatim from MNS
 // Interiors' own portfolio deck (WhatsApp thank-you messages from completed

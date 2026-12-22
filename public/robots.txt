@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mnsinteriors.com/sitemap.xml
+Sitemap: https://mns-interiols-new.vercel.app/sitemap.xml

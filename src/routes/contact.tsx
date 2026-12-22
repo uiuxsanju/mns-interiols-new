@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { EstimateForm } from "@/components/site/EstimateForm";
-import { FaqSection } from "@/components/home/Closing";
+import { Faq } from "@/components/sections/Faq";
 import { brand } from "@/lib/site-data";
 import tvUnitWalnut from "@/assets/premium/3d-tv-unit-walnut-brass.webp";
 import { pageHead, breadcrumbLd } from "@/lib/seo";
@@ -41,44 +41,23 @@ function ContactPage() {
                   <Phone className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                    Phone / WhatsApp
-                  </span>
-                  <a
-                    href={brand.phoneWa}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary"
-                  >
+                  <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">Phone / WhatsApp</span>
+                  <a href={brand.phoneWa} target="_blank" rel="noreferrer noopener" className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary">
                     {brand.phone}
                   </a>
-                  <a
-                    href={brand.phone2Wa}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary"
-                  >
+                  <a href={brand.phone2Wa} target="_blank" rel="noreferrer noopener" className="block py-1 text-lg whitespace-nowrap text-ink hover:text-primary">
                     {brand.phone2}
                   </a>
                 </span>
               </li>
               <li>
-                <a
-                  href={brand.whatsapp}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex items-start gap-4 group"
-                >
+                <a href={brand.whatsapp} target="_blank" rel="noreferrer noopener" className="flex items-start gap-4 group">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
                     <MessageCircle className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                      WhatsApp
-                    </span>
-                    <span className="block text-lg text-ink group-hover:text-primary">
-                      Start a chat
-                    </span>
+                    <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">WhatsApp</span>
+                    <span className="block text-lg text-ink group-hover:text-primary">Start a chat</span>
                   </span>
                 </a>
               </li>
@@ -88,12 +67,8 @@ function ContactPage() {
                     <Mail className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                      Email
-                    </span>
-                    <span className="block text-lg break-all text-ink group-hover:text-primary">
-                      {brand.email}
-                    </span>
+                    <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">Email</span>
+                    <span className="block text-lg break-all text-ink group-hover:text-primary">{brand.email}</span>
                   </span>
                 </a>
               </li>
@@ -102,9 +77,7 @@ function ContactPage() {
                   <MapPin className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                    Studio
-                  </span>
+                  <span className="block text-xs tracking-[0.2em] text-muted-foreground uppercase">Studio</span>
                   <span className="block max-w-xs leading-relaxed text-ink">{brand.address}</span>
                 </span>
               </li>
@@ -146,7 +119,7 @@ function ContactPage() {
         </a>
       </section>
 
-      <FaqSection />
+      <Faq />
     </>
   );
 }
