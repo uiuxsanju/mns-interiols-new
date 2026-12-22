@@ -2,9 +2,9 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "./PageHero";
 import { SectionHeading } from "./SectionHeading";
-import { CtaBanner } from "@/components/sections/CtaBanner";
-import { Process } from "@/components/sections/Process";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { ProcessSteps } from "@/components/home/ProcessSteps";
+import { Voices } from "@/components/home/Voices";
+import { EstimateContact } from "@/components/home/Closing";
 import { useEstimate } from "./estimate-context";
 
 export type ServicePageProps = {
@@ -63,7 +63,14 @@ export function ServicePage({
             <p className="mt-3 text-xs text-muted-foreground">{priceNote}</p>
           </div>
           <div className="card-media overflow-hidden rounded-2xl shadow-card">
-            <img src={image} alt={title} loading="lazy" width={1200} height={900} className="h-full w-full object-cover" />
+            <img
+              src={image}
+              alt={title}
+              loading="lazy"
+              width={1200}
+              height={900}
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -77,7 +84,14 @@ export function ServicePage({
                 key={t.title}
                 className="card-media group overflow-hidden rounded-xl bg-card shadow-card transition-shadow hover:shadow-lift sm:rounded-2xl"
               >
-                <img src={t.image} alt={t.title} loading="lazy" width={1200} height={900} className="aspect-4/3 w-full object-cover" />
+                <img
+                  src={t.image}
+                  alt={t.title}
+                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  className="aspect-4/3 w-full object-cover"
+                />
                 <div className="p-3 sm:p-6">
                   <h3 className="font-display text-[0.95rem] leading-snug text-balance sm:text-xl">
                     {t.title}
@@ -92,9 +106,9 @@ export function ServicePage({
         </div>
       </section>
 
-      <Process />
-      <Testimonials />
-      <CtaBanner />
+      <ProcessSteps />
+      <Voices />
+      <EstimateContact />
     </>
   );
 }

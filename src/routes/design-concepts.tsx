@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
-import { DesignConcepts } from "@/components/sections/DesignConcepts";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { Portfolio } from "@/components/portfolio/Portfolio";
+import { EstimateContact } from "@/components/home/Closing";
 import { renderImages } from "@/lib/render-images";
 import { pageHead, breadcrumbLd } from "@/lib/seo";
 
@@ -21,13 +21,13 @@ function DesignConceptsPage() {
   return (
     <>
       <PageHero
-        eyebrow="3D Design Concepts"
+        eyebrow="3D design concepts"
         title="See it before we build it"
-        desc="Photoreal 3D concept renders from real MNS Interiors client presentations — not photos of finished work, but the exact visualisation each client approved before construction began."
+        desc="Photoreal 3D renders from MNS Interiors client presentations — not photos of finished work, but the visualisation each client approved before work began."
         image={renderImages[2]!.src}
       />
-      <DesignConcepts />
-      <CtaBanner />
+      <Portfolio scope="concepts" />
+      <EstimateContact />
     </>
   );
 }
