@@ -15,8 +15,6 @@ import restaurantDining from "@/assets/portfolio/restaurant-meet-eat-dining.webp
 import wardrobeWide from "@/assets/portfolio/wardrobe-wood-sliding-wide.webp";
 import tvMarbleWood from "@/assets/portfolio/tv-unit-marble-wood-wall.webp";
 
-import sketchWalnut from "@/assets/home/tv-wall-walnut-sketch.webp";
-import renderWalnut from "@/assets/premium/3d-tv-unit-walnut-brass.webp";
 import sketchA from "@/assets/home/hero-living-sketch-1600.webp";
 import renderA from "@/assets/home/hero-living-3d-1600.webp";
 import sketchB from "@/assets/home/render-living-sketch.webp";
@@ -159,16 +157,8 @@ export const executionPhotos = [
   },
 ];
 
-/** The same room as a pencil sketch and as the 3D render (same view). */
+/** Design drawing and the 3D render made from it (same room, same view). */
 export const comparePairs = [
-  {
-    id: "living-walnut",
-    label: "Walnut & gold TV wall",
-    before: sketchWalnut,
-    after: renderWalnut,
-    w: 1800,
-    h: 1013,
-  },
   {
     id: "living-a",
     label: "Living room · marble TV wall",
