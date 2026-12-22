@@ -23,6 +23,11 @@ const rooms = [
   { label: "Home Office", to: "/home-office" },
 ] as const;
 
+// Website credit — opens a WhatsApp chat with the designer/developer.
+const creditWhatsApp = `https://wa.me/916301989793?text=${encodeURIComponent(
+  "Hi Sanju, I found you through the MNS Interiors website.",
+)}`;
+
 // MNS Interiors' official profiles (tracking parameters stripped).
 const socials: { Icon: LucideIcon | ComponentType<SVGProps<SVGSVGElement>>; href: string; label: string }[] = [
   { Icon: Instagram, href: "https://www.instagram.com/mnsinteriors/", label: "MNS Interiors on Instagram" },
@@ -100,7 +105,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-ink/10">
-        <div className="container-x flex flex-col items-center gap-4 py-6 text-center lg:flex-row lg:justify-between lg:text-left">
+        {/* Extra bottom space on small screens keeps the credit clear of the floating WhatsApp/Call buttons. */}
+        <div className="container-x flex flex-col items-center gap-4 pt-6 pb-36 text-center lg:flex-row lg:justify-between lg:py-6 lg:text-left">
           <Link to="/" className="flex items-center gap-2.5" aria-label={`${brand.name} — home`}>
             <img src={mnsMark} alt="" width={480} height={334} className="h-7 w-auto" />
             <span className="font-label text-[1rem] font-semibold text-primary uppercase">MNS Interiors</span>
@@ -112,7 +118,20 @@ export function Footer() {
               </Link>
             ))}
           </nav>
-          <p className="font-label text-[0.58rem] tracking-[0.16em] text-ink/45">© {new Date().getFullYear()} MNS Interiors. All rights reserved.</p>
+          <div className="flex flex-col items-center gap-1.5 lg:items-end lg:pr-14">
+            <p className="font-label text-[0.58rem] tracking-[0.16em] text-ink/45">© {new Date().getFullYear()} MNS Interiors. All rights reserved.</p>
+            <p className="font-label text-[0.58rem] tracking-[0.16em] whitespace-nowrap text-ink/45">
+              Designed &amp; developed by{" "}
+              <a
+                href={creditWhatsApp}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="font-semibold text-ink/70 underline-offset-2 transition-colors hover:text-primary hover:underline"
+              >
+                Sanju Mutchakarla
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

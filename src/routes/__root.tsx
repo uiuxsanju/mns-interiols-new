@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -18,6 +18,7 @@ import { EstimateModal } from "@/components/site/EstimateModal";
 import { EstimateProvider } from "@/components/site/estimate-context";
 import { Toaster } from "@/components/ui/sonner";
 import { brand, siteUrl } from "@/lib/site-data";
+import { isStaleBuildError, reloadForNewBuild } from "@/lib/stale-build";
 
 // One business record for Google (name, address and phone match the footer and
 // contact page exactly — consistent "NAP" is what local search ranks on).
@@ -101,9 +102,17 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  // A tab opened before the latest deploy asks for files that are gone: reload
+  // into the new build instead of showing this screen.
+  const staleBuild = isStaleBuildError(error);
+  const [reloading, setReloading] = useState(staleBuild);
   useEffect(() => {
+    if (staleBuild && reloadForNewBuild()) return;
+    setReloading(false);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  }, [error, staleBuild]);
+
+  if (reloading) return <div className="min-h-screen bg-background" aria-busy="true" />;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -115,6 +124,10 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
+              if (staleBuild) {
+                window.location.reload();
+                return;
+              }
               router.invalidate();
               reset();
             }}
@@ -209,6 +222,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Vite reports a failed code-split import here before it becomes an error;
+  // reloading picks up the files of the latest deploy.
+  useEffect(() => {
+    const onPreloadError = (event: Event) => {
+      if (reloadForNewBuild()) event.preventDefault();
+    };
+    window.addEventListener("vite:preloadError", onPreloadError);
+    return () => window.removeEventListener("vite:preloadError", onPreloadError);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
