@@ -97,7 +97,7 @@ export function Studio3D() {
 
         <div className="lg:col-span-8">
           {/* On phones the room stays pinned under the header while the swatches scroll past it. */}
-          <div className="sticky top-14 z-10 -mx-4 overflow-hidden border-b border-ink/10 bg-blueprint sm:mx-0 sm:rounded-[30px] sm:border lg:static">
+          <div className="sticky top-14 z-10 -mx-4 overflow-hidden border-b border-ink/10 bg-blueprint sm:mx-0 sm:rounded-[30px] sm:border lg:relative lg:top-0">
             <Room3D delay={300} finishes={finishes} showLabels={false} />
             <span className="font-label pointer-events-none absolute top-4 right-5 rounded-full bg-white/85 px-2.5 py-1 text-[0.52rem] font-semibold tracking-[0.2em] text-ink/70 uppercase backdrop-blur-sm">
               Live 3D
