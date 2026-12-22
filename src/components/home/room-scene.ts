@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { swatchOf, type Finishes } from "./room-finishes";
 
 /**
  * A small living-room "dollhouse" — two walls cut away, drawn like an
@@ -15,6 +16,8 @@ export type RoomScene = {
   /** Screen positions (0–1 of the canvas) of the labelled parts, refreshed every frame. */
   anchors: () => { id: string; x: number; y: number }[];
   setDrag: (deg: number | null) => void;
+  /** Re-finish the room (wall paint, laminate, marble, sofa, floor, cove light). */
+  setFinishes: (f: Finishes) => void;
   resize: () => void;
   dispose: () => void;
   onFrame: (cb: () => void) => void;
@@ -64,7 +67,19 @@ function rand(seed: number) {
   };
 }
 
-function woodFloorTexture() {
+// Canvas textures are painted in plain sRGB, so read hex values directly
+// (THREE.Color would convert them to linear and make them too dark).
+function rgbOf(hex: string) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255] as const;
+}
+
+function shade(hex: string, k: number) {
+  const [r, g, b] = rgbOf(hex);
+  return `rgb(${Math.round(Math.min(255, r * k))},${Math.round(Math.min(255, g * k))},${Math.round(Math.min(255, b * k))})`;
+}
+
+function woodFloorTexture(base = "#C9A076") {
   return canvasTexture(1024, 1024, (g) => {
     const r = rand(7);
     const plankW = 1024 / 9;
@@ -72,10 +87,9 @@ function woodFloorTexture() {
       let y = -r() * 400;
       while (y < 1024) {
         const len = 260 + r() * 360;
-        const tone = 0.9 + r() * 0.16;
-        g.fillStyle = `rgb(${Math.round(201 * tone)},${Math.round(160 * tone)},${Math.round(118 * tone)})`;
+        g.fillStyle = shade(base, 0.9 + r() * 0.16);
         g.fillRect(i * plankW, y, plankW, len);
-        g.strokeStyle = "rgba(90,60,35,0.10)";
+        g.strokeStyle = "rgba(60,40,25,0.10)";
         for (let k = 0; k < 6; k++) {
           g.beginPath();
           const x = i * plankW + 8 + r() * (plankW - 16);
@@ -83,33 +97,56 @@ function woodFloorTexture() {
           g.bezierCurveTo(x + 6, y + len * 0.3, x - 6, y + len * 0.6, x + 3, y + len);
           g.stroke();
         }
-        g.fillStyle = "rgba(70,45,25,0.35)";
+        g.fillStyle = "rgba(60,40,25,0.32)";
         g.fillRect(i * plankW, y, plankW, 2);
         y += len;
       }
-      g.fillStyle = "rgba(70,45,25,0.35)";
+      g.fillStyle = "rgba(60,40,25,0.32)";
       g.fillRect(i * plankW, 0, 2, 1024);
     }
   });
 }
 
-function marbleTexture() {
+function veins(g: CanvasRenderingContext2D, size: number, vein: string, seed: number, count: number) {
+  const r = rand(seed);
+  const [vr, vg, vb] = rgbOf(vein);
+  for (let i = 0; i < count; i++) {
+    g.strokeStyle = `rgba(${vr},${vg},${vb},${0.15 + r() * 0.45})`;
+    g.lineWidth = 0.6 + r() * 2.2;
+    g.beginPath();
+    let x = r() * size;
+    let y = -20;
+    g.moveTo(x, y);
+    while (y < size + 20) {
+      x += (r() - 0.45) * (size / 8.5);
+      y += size / 17 + r() * (size / 10);
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+}
+
+function marbleTexture(base = "#F3F0EC", vein = "#8C8781") {
   return canvasTexture(512, 512, (g) => {
-    const r = rand(11);
-    g.fillStyle = "#f3f0ec";
+    g.fillStyle = base;
     g.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 26; i++) {
-      g.strokeStyle = `rgba(${120 + r() * 40},${115 + r() * 30},${110 + r() * 30},${0.12 + r() * 0.35})`;
-      g.lineWidth = 0.6 + r() * 2.2;
+    veins(g, 512, vein, 11, 26);
+  });
+}
+
+function tileFloorTexture(base: string, vein: string) {
+  return canvasTexture(1024, 1024, (g) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, 1024, 1024);
+    veins(g, 1024, vein, 5, 40);
+    g.strokeStyle = "rgba(90,80,70,0.35)";
+    g.lineWidth = 3;
+    for (let i = 0; i <= 4; i++) {
       g.beginPath();
-      let x = r() * 512;
-      let y = -20;
-      g.moveTo(x, y);
-      while (y < 540) {
-        x += (r() - 0.45) * 60;
-        y += 30 + r() * 50;
-        g.lineTo(x, y);
-      }
+      g.moveTo(i * 256, 0);
+      g.lineTo(i * 256, 1024);
+      g.moveTo(0, i * 256);
+      g.lineTo(1024, i * 256);
       g.stroke();
     }
   });
@@ -177,15 +214,16 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   const glowMat = (color: number) => {
     const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0 });
     fills.push(m);
+    glowMats.push(m);
     return m;
   };
   const lineMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0 });
   const lineMatSoft = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0 });
 
-  const floorTex = woodFloorTexture();
+  let floorTex = woodFloorTexture();
   floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
   floorTex.repeat.set(1.4, 1.2);
-  const marbleTex = marbleTexture();
+  let marbleTex = marbleTexture();
   const rugTex = rugTexture();
 
   const add = (
@@ -212,15 +250,23 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   const rbox = (w: number, h: number, d: number, r = 0.06) => new RoundedBoxGeometry(w, h, d, 3, r);
 
   // ── shell ──────────────────────────────────────────────────────────
-  const floorMats = [std(C.floorEdge), std(C.floorEdge), std(0xffffff, { map: floorTex, roughness: 0.6 }), std(C.floorEdge), std(C.floorEdge), std(C.floorEdge)];
+  const floorTop = std(0xffffff, { map: floorTex, roughness: 0.6 });
+  const floorEdge = std(C.floorEdge);
+  const floorMats = [floorEdge, floorEdge, floorTop, floorEdge, floorEdge, floorEdge];
   add(box(6.15, 0.14, 5.15), floorMats, [2.925, -0.07, 2.425], { cast: false });
 
-  const wallMats = [std(C.wallSide), std(C.wall), std(C.wallSide), std(C.wall), std(C.wall), std(C.wall)];
+  const wallMat = std(C.wall);
+  const wallSideMat = std(C.wallSide);
+  const wallMats = [wallSideMat, wallMat, wallSideMat, wallMat, wallMat, wallMat];
+  // Laminate (TV wall slats, console, display unit, skirting) share these two.
+  const woodMat = std(C.walnut, { roughness: 0.7 });
+  const woodLightMat = std(C.walnutLight, { roughness: 0.7 });
+  const glowMats: THREE.MeshBasicMaterial[] = [];
   add(box(6.15, 3, 0.15), wallMats, [2.925, 1.5, -0.075], { cast: false });
   add(box(0.15, 3, 5), wallMats, [-0.075, 1.5, 2.5], { cast: false });
   // skirting
-  add(box(6, 0.08, 0.02), std(C.walnut), [3, 0.04, 0.01], { edges: false });
-  add(box(0.02, 0.08, 5), std(C.walnut), [0.01, 0.04, 2.5], { edges: false });
+  add(box(6, 0.08, 0.02), woodMat, [3, 0.04, 0.01], { edges: false });
+  add(box(0.02, 0.08, 5), woodMat, [0.01, 0.04, 2.5], { edges: false });
 
   // ── false ceiling band with warm cove glow ─────────────────────────
   const ceilMat = std(0xfbf8f3);
@@ -232,17 +278,17 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   for (const x of [1.6, 3, 4.4]) add(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 16), glowMat(0xfff2d6), [x, 2.795, 0.31], { edges: false, cast: false });
 
   // ── TV wall: walnut slats + marble panel + floating console ────────
-  const slatMat = std(C.walnut, { roughness: 0.7 });
+  const slatMat = woodMat;
   for (const [x0, x1] of [
     [1.05, 1.85],
     [3.95, 4.75],
   ] as const) {
     for (let x = x0; x < x1; x += 0.09) add(box(0.05, 2.62, 0.05), slatMat, [x + 0.025, 1.31, 0.03], { soft: true, cast: false });
   }
-  add(box(2.1, 2.3, 0.04), std(0xffffff, { map: marbleTex, roughness: 0.35 }), [2.9, 1.4, 0.02], { cast: false });
+  const marbleMat = std(0xffffff, { map: marbleTex, roughness: 0.35 });
+  add(box(2.1, 2.3, 0.04), marbleMat, [2.9, 1.4, 0.02], { cast: false });
   add(box(1.35, 0.78, 0.05), std(C.black, { roughness: 0.3, metalness: 0.2 }), [2.9, 1.55, 0.065]);
-  const consoleFront = std(C.walnutLight);
-  add(rbox(2.8, 0.34, 0.46, 0.03), [std(C.walnut), std(C.walnut), std(C.cream), std(C.walnut), consoleFront, std(C.walnut)], [2.9, 0.5, 0.25]);
+  add(rbox(2.8, 0.34, 0.46, 0.03), [woodMat, woodMat, std(C.cream), woodMat, woodLightMat, woodMat], [2.9, 0.5, 0.25]);
   add(box(2.6, 0.02, 0.02), glowMat(C.glow), [2.9, 0.32, 0.46], { edges: false, cast: false });
   add(new THREE.CylinderGeometry(0.06, 0.08, 0.26, 18), std(C.cream), [2.2, 0.8, 0.25]);
   add(new THREE.SphereGeometry(0.09, 16, 12), std(C.brass, { metalness: 0.5, roughness: 0.35 }), [3.6, 0.76, 0.25]);
@@ -251,10 +297,10 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   const du = { z0: 0.35, z1: 1.75 };
   const duW = du.z1 - du.z0;
   const duZ = (du.z0 + du.z1) / 2;
-  const duMat = std(C.walnut);
+  const duMat = woodMat;
   add(box(0.03, 2.3, duW - 0.08), std(C.oak), [0.03, 1.4, duZ], { soft: true, cast: false });
   add(box(0.46, 0.06, duW), duMat, [0.23, 2.55, duZ]);
-  add(rbox(0.46, 0.34, duW, 0.02), [duMat, duMat, duMat, duMat, std(C.walnutLight), duMat], [0.23, 0.17, duZ]);
+  add(rbox(0.46, 0.34, duW, 0.02), [duMat, duMat, duMat, duMat, woodLightMat, duMat], [0.23, 0.17, duZ]);
   for (const z of [du.z0 + 0.025, du.z1 - 0.025]) add(box(0.46, 2.58, 0.05), duMat, [0.23, 1.29, z]);
   for (const y of [0.85, 1.35, 1.85]) {
     add(box(0.42, 0.035, duW - 0.1), std(C.oak), [0.22, y, duZ], { soft: true });
@@ -296,7 +342,8 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   add(rbox(0.12, 0.38, 0.42, 0.05), std(C.rust), [4.88, 0.74, 3.0]);
 
   // round marble coffee table
-  add(new THREE.CylinderGeometry(0.5, 0.5, 0.05, 40), std(0xffffff, { map: marbleTex, roughness: 0.3 }), [3.0, 0.42, 2.55], { threshold: 50 });
+  const tableTopMat = std(0xffffff, { map: marbleTex, roughness: 0.3 });
+  add(new THREE.CylinderGeometry(0.5, 0.5, 0.05, 40), tableTopMat, [3.0, 0.42, 2.55], { threshold: 50 });
   add(new THREE.CylinderGeometry(0.07, 0.16, 0.38, 24), std(C.black), [3.0, 0.2, 2.55], { soft: true, threshold: 50 });
   add(new THREE.CylinderGeometry(0.08, 0.08, 0.12, 16), std(C.sage), [3.15, 0.5, 2.45], { soft: true, threshold: 50 });
   add(box(0.32, 0.04, 0.24), std(C.rust), [2.85, 0.465, 2.65], { soft: true });
@@ -357,6 +404,51 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
   scene.remove(room);
   pivot.add(room);
   scene.add(pivot);
+
+  // ── finishes (the room designer) ───────────────────────────────────
+  type Tinted = THREE.Material & { color: THREE.Color };
+  const colorTargets = new Map<Tinted, THREE.Color>();
+  const tint = (m: Tinted, hex: string, k = 1) => {
+    const c = new THREE.Color(hex);
+    if (k !== 1) c.multiplyScalar(k);
+    colorTargets.set(m, c);
+  };
+  let current: Finishes | null = null;
+  const setFinishes = (f: Finishes) => {
+    const prev = current;
+    current = { ...f };
+    const wall = swatchOf("wall", f.wall);
+    tint(wallMat, wall.color);
+    tint(wallSideMat, wall.color, 0.92);
+    const wood = swatchOf("wood", f.wood);
+    tint(woodMat, wood.color);
+    tint(woodLightMat, wood.color, f.wood === "white" ? 0.96 : 1.22);
+    const sofaSw = swatchOf("sofa", f.sofa);
+    tint(sofa, sofaSw.color);
+    tint(sofaDeep, sofaSw.color, 0.86);
+    const light = swatchOf("light", f.light);
+    for (const g of glowMats) tint(g, light.color);
+    if (!prev || prev.marble !== f.marble) {
+      const m = swatchOf("marble", f.marble);
+      const old = marbleTex;
+      marbleTex = marbleTexture(m.color, m.vein);
+      marbleMat.map = marbleTex;
+      tableTopMat.map = marbleTex;
+      marbleMat.needsUpdate = tableTopMat.needsUpdate = true;
+      old.dispose();
+    }
+    if (!prev || prev.floor !== f.floor) {
+      const fl = swatchOf("floor", f.floor);
+      const old = floorTex;
+      floorTex = fl.kind === "tile" ? tileFloorTexture(fl.color, fl.vein ?? "#B9B2A9") : woodFloorTexture(fl.color);
+      floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
+      floorTex.repeat.set(fl.kind === "tile" ? 1.5 : 1.4, fl.kind === "tile" ? 1.25 : 1.2);
+      floorTop.map = floorTex;
+      floorTop.needsUpdate = true;
+      tint(floorEdge, fl.color, 0.8);
+      old.dispose();
+    }
+  };
 
   // ── camera (isometric-ish orthographic) ────────────────────────────
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
@@ -430,6 +522,13 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
     }
     const target = drag ?? (opts.reducedMotion ? BASE : BASE + Math.sin(Math.max(0, t) * 0.32) * 14);
     angle += (target - angle) * (drag === null ? 0.04 : 0.2);
+    for (const [m, c] of colorTargets) {
+      m.color.lerp(c, 0.14);
+      if (Math.abs(m.color.r - c.r) + Math.abs(m.color.g - c.g) + Math.abs(m.color.b - c.b) < 0.003) {
+        m.color.copy(c);
+        colorTargets.delete(m);
+      }
+    }
     pivot.rotation.y = THREE.MathUtils.degToRad(angle);
     renderer.render(scene, camera);
     for (const cb of frameCbs) cb();
@@ -443,6 +542,7 @@ export function createRoomScene(canvas: HTMLCanvasElement, opts: { reducedMotion
 
   return {
     anchors,
+    setFinishes,
     setDrag: (deg) => {
       drag = deg === null ? null : Math.max(-45, Math.min(45, deg));
     },

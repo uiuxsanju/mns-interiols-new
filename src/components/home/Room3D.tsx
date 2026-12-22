@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import roomStill from "@/assets/home/room-3d-still.webp";
 import type { RoomScene } from "./room-scene";
+import type { Finishes } from "./room-finishes";
 
 const labels: Record<string, { text: string; side: "left" | "right"; dx: number; dy: number }> = {
   ceiling: { text: "False ceiling", side: "left", dx: -64, dy: -30 },
@@ -15,13 +16,24 @@ const labels: Record<string, { text: string; side: "left" | "right"; dx: number;
  * three.js is loaded only in the browser, after the page is up; until then
  * (or if WebGL is missing) a still of the same room is shown.
  */
-export function Room3D({ delay = 600 }: { delay?: number }) {
+export function Room3D({
+  delay = 600,
+  finishes,
+  showLabels = true,
+}: {
+  delay?: number;
+  finishes?: Finishes | undefined;
+  /** Drafting call-outs on the room; the designer turns them off. */
+  showLabels?: boolean;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<RoomScene | null>(null);
   const labelRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const dragFrom = useRef<{ x: number; base: number } | null>(null);
   const [live, setLive] = useState(false);
+  const finishesRef = useRef(finishes);
+  finishesRef.current = finishes;
 
   useEffect(() => {
     let cancelled = false;
@@ -39,6 +51,7 @@ export function Room3D({ delay = 600 }: { delay?: number }) {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const s = createRoomScene(canvas, { reducedMotion: reduced, introDelay: delay });
       sceneRef.current = s;
+      if (finishesRef.current) s.setFinishes(finishesRef.current);
       setLive(true);
       ro = new ResizeObserver(() => s.resize());
       ro.observe(canvas);
@@ -56,6 +69,10 @@ export function Room3D({ delay = 600 }: { delay?: number }) {
       sceneRef.current = null;
     };
   }, [delay]);
+
+  useEffect(() => {
+    if (finishes) sceneRef.current?.setFinishes(finishes);
+  }, [finishes]);
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (!sceneRef.current) return;
@@ -93,7 +110,10 @@ export function Room3D({ delay = 600 }: { delay?: number }) {
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      <div aria-hidden className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-700 sm:block ${live ? "opacity-100" : "opacity-0"}`}>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-700 ${showLabels ? "sm:block" : ""} ${live ? "opacity-100" : "opacity-0"}`}
+      >
         {Object.entries(labels).map(([id, l]) => (
           <div key={id} ref={(el) => void (labelRefs.current[id] = el)} className="absolute top-0 left-0 will-change-transform">
             <span
