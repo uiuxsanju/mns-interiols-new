@@ -19,24 +19,54 @@ import { EstimateProvider } from "@/components/site/estimate-context";
 import { Toaster } from "@/components/ui/sonner";
 import { brand, siteUrl } from "@/lib/site-data";
 
+// One business record for Google (name, address and phone match the footer and
+// contact page exactly — consistent "NAP" is what local search ranks on).
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": `${siteUrl}/#business`,
   name: "MNS Interiors",
   alternateName: "Make Nice Space",
+  description:
+    "Interior designers in Visakhapatnam (Vizag) — full home interiors, modular kitchens, wardrobes, false ceilings and 3D design, with in-house manufacturing and execution.",
   url: siteUrl,
-  image: `${siteUrl}/og-image.jpg`,
-  logo: `${siteUrl}/favicon.ico`,
-  telephone: ["+91-8074808099", "+91-8309315989"],
+  image: [`${siteUrl}/og-image.jpg`],
+  logo: `${siteUrl}/icon-512.png`,
+  telephone: "+91-8074808099",
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+91-8074808099", contactType: "customer service", areaServed: "IN", availableLanguage: ["English", "Telugu", "Hindi"] },
+    { "@type": "ContactPoint", telephone: "+91-8309315989", contactType: "sales", areaServed: "IN", availableLanguage: ["English", "Telugu", "Hindi"] },
+  ],
   email: brand.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "10-385/1/11, Sri Shirdi Sai Vet. Colony, Visalakshinagar, Hanumanthuwaka Jn.",
+    streetAddress: "VUDA Colony, Madhurawada",
     addressLocality: "Visakhapatnam",
     addressRegion: "Andhra Pradesh",
-    postalCode: "530043",
+    postalCode: "530048",
     addressCountry: "IN",
   },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=MNS+Interiors+VUDA+Colony+Madhurawada+Visakhapatnam+530048",
+  founder: [
+    { "@type": "Person", name: "E. Venkata Sunil", jobTitle: "Founder & Principal Designer" },
+    { "@type": "Person", name: "T.M.S. Manohar", jobTitle: "Co-Founder & Managing Partner" },
+  ],
+  sameAs: [
+    "https://www.instagram.com/mnsinteriors/",
+    "https://www.facebook.com/share/1cFAJ6NSvw/",
+    "https://www.linkedin.com/in/mns-interiors-09a520176",
+    "https://www.youtube.com/@mnsinteriors",
+    "https://www.threads.com/@mnsinteriors",
+  ],
+  knowsAbout: [
+    "Interior design",
+    "Modular kitchens",
+    "Wardrobes",
+    "False ceiling",
+    "TV unit design",
+    "3D interior visualisation",
+    "Home renovation",
+  ],
   areaServed: ["Visakhapatnam", "Gajuwaka", "Madhurawada", "Simhachalam", "Narsipatnam", "Ranasthalam"],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -128,7 +158,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.region", content: "IN-AP" },
       { name: "geo.placename", content: "Visakhapatnam" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(localBusiness) },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "MNS Interiors",
+          url: siteUrl,
+          publisher: { "@id": `${siteUrl}/#business` },
+        }),
+      },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

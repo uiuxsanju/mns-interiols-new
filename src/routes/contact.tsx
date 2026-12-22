@@ -5,21 +5,18 @@ import { EstimateForm } from "@/components/site/EstimateForm";
 import { Faq } from "@/components/sections/Faq";
 import { brand } from "@/lib/site-data";
 import tvUnitWalnut from "@/assets/premium/3d-tv-unit-walnut-brass.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Contact MNS Interiors Vizag — Call, WhatsApp or Visit";
 const description =
-  "Talk to a design consultant in Visakhapatnam. Call, WhatsApp or send your requirement.";
+  "Call or WhatsApp MNS Interiors on +91 80748 08099 or visit our studio in VUDA Colony, Madhurawada, Visakhapatnam for a free interior design consultation.";
 
-const mapQuery = "Sri Shirdi Sai Vet. Colony, Visalakshinagar, Hanumanthuwaka, Visakhapatnam 530043";
+const mapQuery = "MNS Interiors, VUDA Colony, Madhurawada, Visakhapatnam 530048";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/contact", title, description }),
+    scripts: [breadcrumbLd([{ name: "Contact", path: "/contact" }])],
   }),
   component: ContactPage,
 });

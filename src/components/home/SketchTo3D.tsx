@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import render3d from "@/assets/home/render-living-3d.webp";
-import renderSketch from "@/assets/home/render-living-sketch.webp";
+// MNS 4K living-room render (and its pencil version), in two widths for phones and desktops.
+import render3d from "@/assets/home/hero-living-3d-1600.webp";
+import render3dSm from "@/assets/home/hero-living-3d-960.webp";
+import renderSketch from "@/assets/home/hero-living-sketch-1600.webp";
+import renderSketchSm from "@/assets/home/hero-living-sketch-960.webp";
+
+const SIZES = "(min-width: 1024px) 58vw, 100vw";
 
 // Drafting call-outs pinned to parts of the 3D render (positions in %).
 const notes = [
-  { label: "False ceiling", x: 60, y: 14, side: "right" },
-  { label: "TV unit", x: 26, y: 50, side: "right" },
-  { label: "Wall panelling", x: 88, y: 36, side: "left" },
-  { label: "Sofa & rug", x: 72, y: 74, side: "left" },
+  { label: "False ceiling", x: 46, y: 12, side: "right" },
+  { label: "Wall mural", x: 13, y: 30, side: "right" },
+  { label: "Marble TV unit", x: 71, y: 58, side: "left" },
+  { label: "Wall panelling", x: 86, y: 24, side: "left" },
+  { label: "Sofa & rug", x: 30, y: 74, side: "right" },
 ] as const;
 
 const INTRO_STOP = 46; // the 3D render covers everything right of this %
@@ -71,17 +77,21 @@ export function SketchTo3D({ delay = 700 }: { delay?: number }) {
           <div className="mns-soft-edge absolute inset-0">
             <img
               src={renderSketch}
+              srcSet={`${renderSketchSm} 960w, ${renderSketch} 1600w`}
+              sizes={SIZES}
               alt=""
-              width={1280}
-              height={720}
+              width={1600}
+              height={900}
               draggable={false}
               className="absolute inset-0 h-full w-full object-cover"
             />
             <img
               src={render3d}
-              alt="3D design of a living room by MNS Interiors — wood-panelled TV unit, cove ceiling and sectional sofa"
-              width={1280}
-              height={720}
+              srcSet={`${render3dSm} 960w, ${render3d} 1600w`}
+              sizes={SIZES}
+              alt="3D design of a living room by MNS Interiors in Visakhapatnam — marble TV wall with walnut panelling, cove false ceiling, forest wall mural and L-shaped sofa"
+              width={1600}
+              height={900}
               draggable={false}
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"

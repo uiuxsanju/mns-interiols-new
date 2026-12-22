@@ -4,19 +4,16 @@ import { Gallery } from "@/components/sections/Gallery";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Categories } from "@/components/sections/Categories";
 import buddhaLiving from "@/assets/portfolio/living-buddha-mural-tv-unit.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Interior Design Gallery — Real Vizag Projects | MNS Interiors";
 const description =
-  "Photos of kitchens, living rooms, bedrooms, wardrobes and more from homes MNS Interiors has completed in and around Visakhapatnam, plus a few tagged 3D design concepts.";
+  "Real photos of kitchens, living rooms, bedrooms and wardrobes MNS Interiors has completed across Visakhapatnam, plus tagged 3D design concepts.";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/gallery", title, description }),
+    scripts: [breadcrumbLd([{ name: "Work", path: "/gallery" }])],
   }),
   component: GalleryPage,
 });

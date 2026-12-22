@@ -5,6 +5,7 @@ import { images } from "@/lib/site-data";
 import livingRoomTv from "@/assets/portfolio/living-room-tv.webp";
 import tvUnitMarbleWoodWall from "@/assets/portfolio/tv-unit-marble-wood-wall.webp";
 import ceilingBlueWaveLed from "@/assets/portfolio/ceiling-blue-wave-led.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Living Room & TV Unit Designs in Vizag | MNS Interiors";
 const description =
@@ -12,12 +13,8 @@ const description =
 
 export const Route = createFileRoute("/living-rooms")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/living-rooms", title, description }),
+    scripts: [breadcrumbLd([{ name: "Living Rooms", path: "/living-rooms" }])],
   }),
   component: () => (
     <ServicePage

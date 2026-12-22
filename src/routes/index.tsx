@@ -5,20 +5,14 @@ import { WorkAlbums } from "@/components/home/WorkAlbums";
 import { FoundersDuo } from "@/components/home/FoundersDuo";
 import { PhilosophyLine } from "@/components/home/PhilosophyLine";
 import { Studio3D } from "@/components/home/Studio3D";
+import { pageHead } from "@/lib/seo";
 
 const title = "MNS Interiors — Interior Designers in Visakhapatnam (Vizag)";
 const description =
   "Full home interiors, modular kitchens, wardrobes, TV units and false ceilings in Visakhapatnam — consultation, designing and execution under one roof.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
-  }),
+  head: () => pageHead({ path: "/", title, description }),
   component: Index,
 });
 

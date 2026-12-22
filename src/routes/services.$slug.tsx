@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/site/ServiceDetailPage";
 import { getServiceBySlug, services } from "@/lib/services-data";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -15,12 +16,8 @@ export const Route = createFileRoute("/services/$slug")({
     const title = `${service.title} in Vizag | MNS Interiors`;
     const description = `${service.shortDesc} ${service.intro}`.slice(0, 155);
     return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-      ],
+      ...pageHead({ path: `/services/${params.slug}`, title, description }),
+      scripts: [breadcrumbLd([{ name: service.title, path: `/services/${params.slug}` }])],
     };
   },
   component: RouteComponent,

@@ -3,6 +3,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { DesignConcepts } from "@/components/sections/DesignConcepts";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { renderImages } from "@/lib/render-images";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "3D Design Concepts — Interior Visualisations | MNS Interiors";
 const description =
@@ -10,12 +11,8 @@ const description =
 
 export const Route = createFileRoute("/design-concepts")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/design-concepts", title, description }),
+    scripts: [breadcrumbLd([{ name: "3D Designs", path: "/design-concepts" }])],
   }),
   component: DesignConceptsPage,
 });

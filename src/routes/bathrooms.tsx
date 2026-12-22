@@ -5,6 +5,7 @@ import { images } from "@/lib/site-data";
 import bathroomCircularPatternSink from "@/assets/portfolio/bathroom-circular-pattern-sink.webp";
 import washroomSinkRoundMirror from "@/assets/portfolio/washroom-sink-round-mirror-harsha.webp";
 import mirrorNookRoundSink from "@/assets/portfolio/mirror-nook-round-sink.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Bathroom Interior Design in Vizag | MNS Interiors";
 const description =
@@ -12,12 +13,8 @@ const description =
 
 export const Route = createFileRoute("/bathrooms")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/bathrooms", title, description }),
+    scripts: [breadcrumbLd([{ name: "Bathrooms", path: "/bathrooms" }])],
   }),
   component: () => (
     <ServicePage

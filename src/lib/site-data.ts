@@ -85,8 +85,9 @@ export const whatsappNumber = "918074808099";
 export const waLink = (message: string) =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-// Change this when the site moves to its own domain (also update public/sitemap.xml + robots.txt).
-export const siteUrl = "https://comfort-nest-pro.lovable.app";
+// The live address. Change this (and public/sitemap.xml + robots.txt) when the
+// site moves to its own domain, e.g. https://www.mnsinteriors.in
+export const siteUrl = "https://mns-interiols-new.vercel.app";
 
 export const portfolioPdfUrl = "/mns-interiors-portfolio.pdf";
 

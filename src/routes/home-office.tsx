@@ -4,6 +4,7 @@ import { images } from "@/lib/site-data";
 import dividerGeometricShelf from "@/assets/portfolio/divider-geometric-shelf.webp";
 import glassJaliPartitionDoors from "@/assets/portfolio/glass-jali-partition-doors.webp";
 import dentalWorldMapMural from "@/assets/portfolio/dental-world-map-mural.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Office & Study Interiors in Vizag | MNS Interiors";
 const description =
@@ -11,12 +12,8 @@ const description =
 
 export const Route = createFileRoute("/home-office")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/home-office", title, description }),
+    scripts: [breadcrumbLd([{ name: "Home Office", path: "/home-office" }])],
   }),
   component: () => (
     <ServicePage

@@ -12,19 +12,16 @@ import { StudioFilms } from "@/components/sections/StudioFilms";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { images } from "@/lib/site-data";
 import kitchenCove from "@/assets/portfolio/kitchen-cove-lighting.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "About MNS Interiors — Interior Designers in Visakhapatnam";
 const description =
-  "MNS Interiors is a Visakhapatnam-based interior design and execution studio led by E. Venkata Sunil and T.M.S. Manohar — consultation, designing and execution under one roof.";
+  "Visakhapatnam interior design and execution studio led by E. Venkata Sunil and T.M.S. Manohar — consultation, 3D design and execution under one roof.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/about", title, description }),
+    scripts: [breadcrumbLd([{ name: "About Us", path: "/about" }])],
   }),
   component: AboutPage,
 });

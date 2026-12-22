@@ -5,6 +5,7 @@ import { images } from "@/lib/site-data";
 import kitchenGrayWhiteUshape from "@/assets/portfolio/kitchen-gray-white-ushape.webp";
 import kitchenGlassCabinet from "@/assets/portfolio/kitchen-glass-cabinet.webp";
 import kitchenModular3 from "@/assets/portfolio/kitchen-modular-3.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Modular Kitchens in Vizag — L, U & Parallel | MNS Interiors";
 const description =
@@ -12,12 +13,8 @@ const description =
 
 export const Route = createFileRoute("/modular-kitchens")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/modular-kitchens", title, description }),
+    scripts: [breadcrumbLd([{ name: "Modular Kitchens", path: "/modular-kitchens" }])],
   }),
   component: () => (
     <ServicePage

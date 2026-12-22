@@ -5,6 +5,7 @@ import { images } from "@/lib/site-data";
 import bedroomTvWardrobeCombo from "@/assets/portfolio/bedroom-tv-wardrobe-combo.webp";
 import bunkBedKidsPink from "@/assets/portfolio/bunk-bed-kids-pink.webp";
 import kidsRoomRainbowColorful from "@/assets/portfolio/kids-room-rainbow-colorful.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Bedroom Interior Design in Vizag | MNS Interiors";
 const description =
@@ -12,12 +13,8 @@ const description =
 
 export const Route = createFileRoute("/bedrooms")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/bedrooms", title, description }),
+    scripts: [breadcrumbLd([{ name: "Bedrooms", path: "/bedrooms" }])],
   }),
   component: () => (
     <ServicePage

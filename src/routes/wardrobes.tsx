@@ -5,6 +5,7 @@ import { images } from "@/lib/site-data";
 import wardrobeWoodSliding2 from "@/assets/portfolio/wardrobe-wood-sliding-2.webp";
 import wardrobeTealWhiteSliding from "@/assets/portfolio/wardrobe-teal-white-sliding.webp";
 import wardrobeDressingMirrorCombo from "@/assets/portfolio/wardrobe-dressing-mirror-combo.webp";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Wardrobe Designs in Vizag — Sliding & Hinged | MNS Interiors";
 const description =
@@ -12,12 +13,8 @@ const description =
 
 export const Route = createFileRoute("/wardrobes")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/wardrobes", title, description }),
+    scripts: [breadcrumbLd([{ name: "Wardrobes", path: "/wardrobes" }])],
   }),
   component: () => (
     <ServicePage

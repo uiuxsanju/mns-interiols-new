@@ -4,6 +4,7 @@ import { PageHero } from "@/components/site/PageHero";
 import livingRoomTv from "@/assets/portfolio/living-room-tv.webp";
 import { EstimateForm } from "@/components/site/EstimateForm";
 import { Process } from "@/components/sections/Process";
+import { pageHead, breadcrumbLd } from "@/lib/seo";
 
 const title = "Free Interior Estimate in Vizag | MNS Interiors";
 const description =
@@ -11,12 +12,8 @@ const description =
 
 export const Route = createFileRoute("/estimate")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-    ],
+    ...pageHead({ path: "/estimate", title, description }),
+    scripts: [breadcrumbLd([{ name: "Free Estimate", path: "/estimate" }])],
   }),
   component: EstimatePage,
 });
